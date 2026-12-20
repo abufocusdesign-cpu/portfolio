@@ -217,9 +217,11 @@ void main(){
 
     /* voice input (browser speech recognition: Chrome and Edge; needs https or localhost) */
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const why = !SR ? "Voice input works in Chrome or Edge. You can type your question instead."
+      : "Your browser blocks the microphone on this address because it is not a secure page. It works on https pages and on localhost. You can type your question for now.";
     if (!SR || !window.isSecureContext) {
-      micB.disabled = true;
-      micB.title = !SR ? "Voice input works in Chrome or Edge" : "Voice input needs a secure (https) page";
+      micB.classList.add("off");
+      micB.addEventListener("click", () => showCard({ type: "text", kicker: "Microphone", title: "Voice input is not available here", body: why }));
     } else {
       rec = new SR(); rec.lang = "en-NG"; rec.interimResults = false; rec.maxAlternatives = 1;
       rec.onstart = () => { listening = true; micB.classList.add("on"); setState("listen", true); };
