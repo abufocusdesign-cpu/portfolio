@@ -90,9 +90,10 @@
     const dev=s.device==="phone"
       ? `<div class="dev phone"><div class="scr">${img}</div><i class="notch"></i></div>`
       : `<div class="dev laptop"><div class="lid"><div class="scr">${img}</div></div><i class="base"></i></div>`;
-    return `<div class="cover scene${s.flip?" flip":""}" style="--bg:${s.bg};--a:${s.a};--b:${s.b};--t:${s.t};--cy:${s.cy}">
-        <div class="orbs"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="orb o4"></i><i class="cyl"></i></div>
-        <i class="floor"></i>${dev}</div>`;
+    const back='<div class="orbs back"><i class="orb s1"></i><i class="orb s2"></i><i class="cyl c1"></i></div>';
+    const front='<div class="orbs front"><i class="orb s3"></i><i class="orb s4"></i><i class="cyl c2"></i></div>';
+    return `<div class="cover scene is-${s.device}${s.flip?" flip":""}" style="--bg:${s.bg};--a:${s.a};--b:${s.b};--t:${s.t};--cy:${s.cy}">
+        ${back}<i class="floor"></i>${dev}${front}</div>`;
   }
   document.getElementById("workList").innerHTML=PROJECTS.map((p,i)=>`
     <a class="card rv" href="case.html?p=${p.slug}">
