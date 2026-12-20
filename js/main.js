@@ -68,13 +68,13 @@ float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.;a*=.5;}re
 void main(){
  vec2 uv=gl_FragCoord.xy/r;vec2 p=uv;p.x*=r.x/r.y;
  vec2 q=vec2(fbm(p*1.4+t*.05),fbm(p*1.4+vec2(5.2,1.3)-t*.04));
- float top=.90; float span=top-ty; float base=ty+span*.55; float amp=span*.5;
- float y=base+amp*(.16*sin(p.x*2.1+t*.3+q.x*3.)+.12*(q.y-.5));
+ float top=.90; float span=top-ty; float base=ty+span*.58; float dev=clamp(span*.58-.13,.02,.2); /* how far the wave may swing without reaching the text */
+ float y=base+dev*(.62*sin(p.x*1.7+t*.3+q.x*2.)+.28*sin(p.x*3.9-t*.22+q.y*2.)+.20*(q.y-.5));
  float d=abs(uv.y-y);
  float rib=smoothstep(.075,0.,d)*(.5+.5*fbm(p*4.+q*2.+t*.1));
  float core=smoothstep(.018,0.,d)*.6;
- float y2=ty+span*.9+span*.03*sin(p.x*1.5-t*.25+q.y*2.5);
- float rib2=smoothstep(.045,0.,abs(uv.y-y2))*.3*fbm(p*3.+t*.05);
+ float y2=top-.03+.018*sin(p.x*2.6-t*.3+q.y*2.5);
+ float d2=abs(uv.y-y2); float rib2=(smoothstep(.014,0.,d2)*.55+smoothstep(.05,0.,d2)*.16)*(.6+.4*fbm(p*3.+t*.05));
  float md=distance(uv*vec2(r.x/r.y,1.),m*vec2(r.x/r.y,1.));
  float glow=smoothstep(.28,0.,md)*.18;
  float keep=smoothstep(ty+.03,ty+.12,uv.y); /* never draw over the text */
