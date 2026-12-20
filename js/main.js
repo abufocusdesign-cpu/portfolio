@@ -69,9 +69,10 @@ void main(){
  vec2 uv=gl_FragCoord.xy/r;vec2 p=uv;p.x*=r.x/r.y;
  vec2 q=vec2(fbm(p*1.4+t*.05),fbm(p*1.4+vec2(5.2,1.3)-t*.04));
  float top=.90; float span=top-ty; float base=ty+span*.58; float dev=clamp(span*.58-.13,.02,.2); /* how far the wave may swing without reaching the text */
- float y=base+dev*(.62*sin(p.x*1.7+t*.3+q.x*2.)+.28*sin(p.x*3.9-t*.22+q.y*2.)+.20*(q.y-.5));
+ float wx=r.x<r.y?uv.x*1.7:p.x; /* phone: squeeze a full wave into the narrow screen so it bends instead of looking straight (desktop unchanged) */
+ float y=base+dev*(.62*sin(wx*1.7+t*.3+q.x*2.)+.28*sin(wx*3.9-t*.22+q.y*2.)+.20*(q.y-.5));
  float d=abs(uv.y-y);
- float rib=smoothstep(.075,0.,d)*(.5+.5*fbm(p*4.+q*2.+t*.1));
+ float rib=smoothstep(r.x<r.y?.06:.075,0.,d)*(.5+.5*fbm(p*4.+q*2.+t*.1));
  float core=smoothstep(.018,0.,d)*.6;
  float rib2=0.;
  float md=distance(uv*vec2(r.x/r.y,1.),m*vec2(r.x/r.y,1.));
@@ -214,8 +215,21 @@ void main(){
         .replace(/(\d+)\s*%/g, (a, n) => numWords(n) + " percent").replace(/\b(\d{1,3})\b/g, (a, n) => numWords(n));
     }
 
+    /* recorded Nigerian male voice (made once in advance); any line without a recording uses the browser voice */
+    const REC = {}; let curAudio = null;
+    fetch("assets/audio/manifest.json").then(r => r.ok ? r.json() : {}).then(j => Object.assign(REC, j)).catch(() => {});
+    const stopAudio = () => { if (curAudio) { curAudio.onended = curAudio.onerror = null; curAudio.pause(); curAudio = null; } };
+
     /* speaking, in short chunks (some browsers cut long speech) */
     function speakText(text, done) {
+      if (voiceOn && REC[text]) {
+        const id = run, a = new Audio("assets/audio/" + REC[text]); curAudio = a;
+        a.onplay = () => setState("talk", true);
+        a.onended = () => { curAudio = null; setState("talk", false); if (id === run) done(); };
+        a.onerror = () => { curAudio = null; setState("talk", false); delete REC[text]; if (id === run) speakText(text, done); }; /* no file: use the browser voice */
+        a.play().catch(() => { curAudio = null; setState("talk", false); delete REC[text]; if (id === run) speakText(text, done); });
+        return;
+      }
       if (!synth || !voiceOn) { setTimeout(done, Math.min(5000, 1000 + text.length * 16)); return; }
       const parts = (sayable(text).match(/[^.!?]+[.!?]*/g) || [text]).map(s => s.trim()).filter(Boolean);
       const id = run; let i = 0;
@@ -234,7 +248,7 @@ void main(){
       next();
     }
     function play(steps) {
-      const id = ++run; if (synth) synth.cancel(); setState("talk", false);
+      const id = ++run; stopAudio(); if (synth) synth.cancel(); setState("talk", false);
       let i = 0;
       const next = () => {
         if (id !== run || i >= steps.length) { if (id === run) setState("talk", false); return; }
@@ -304,10 +318,10 @@ void main(){
 
     /* open / close */
     function openDock() { dock.classList.add("open"); if (!cards.children.length) play(C.intro); inp.focus({ preventScroll: true }); }
-    function closeDock() { dock.classList.remove("open"); run++; if (synth) synth.cancel(); setState("talk", false); setState("listen", false); if (rec && listening) rec.stop(); }
+    function closeDock() { dock.classList.remove("open"); run++; stopAudio(); if (synth) synth.cancel(); setState("talk", false); setState("listen", false); if (rec && listening) rec.stop(); }
     face.addEventListener("click", () => dock.classList.contains("open") ? closeDock() : openDock());
     document.getElementById("dockX").addEventListener("click", closeDock);
-    vt.addEventListener("change", () => { voiceOn = vt.checked; if (!voiceOn && synth) { synth.cancel(); setState("talk", false); } });
+    vt.addEventListener("change", () => { voiceOn = vt.checked; if (!voiceOn) { stopAudio(); if (synth) synth.cancel(); setState("talk", false); } });
     dock.querySelectorAll(".chips button").forEach(b => b.addEventListener("click", () => ask(b.textContent)));
     form.addEventListener("submit", e => { e.preventDefault(); ask(inp.value); inp.value = ""; });
 
@@ -336,7 +350,7 @@ void main(){
         if (!got && inp.value.trim()) { const t = inp.value; inp.value = ""; ask(t); return; } /* it heard words but did not finish: use them */
         if (!got && err !== "not-allowed" && err !== "service-not-allowed" && err !== "aborted") { inp.placeholder = "I did not catch that. Tap the mic and speak right after the beep."; setTimeout(() => { if (!listening) inp.placeholder = idle; }, 5000); }
       };
-      micB.addEventListener("click", () => { if (listening) { rec.stop(); return; } if (synth) synth.cancel(); run++; setState("talk", false); try { rec.start(); } catch (e) {} });
+      micB.addEventListener("click", () => { if (listening) { rec.stop(); return; } stopAudio(); if (synth) synth.cancel(); run++; setState("talk", false); try { rec.start(); } catch (e) {} });
     }
 
     addEventListener("keydown", e => {
