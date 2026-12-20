@@ -172,6 +172,7 @@ void main(){
     function pickVoice() {
       const vs = synth ? synth.getVoices() : []; if (!vs.length) return;
       const r = chooseVoice(vs); maleVoice = r.voice; deepen = r.deepen;
+      const vn = document.getElementById("voiceNote"); if (vn) vn.textContent = "Voice: " + (r.voice ? r.voice.name.replace(/\s*\(.*$/, "") : "device default") + (r.deepen ? " (deeper)" : "");
     }
     if (synth) { pickVoice(); synth.addEventListener && synth.addEventListener("voiceschanged", pickVoice); }
     const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));

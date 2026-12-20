@@ -7,7 +7,7 @@
 <meta name="description" content="Product designer (UI/UX) in Delta, Nigeria. Case studies in government, education and SaaS.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=26">
 </head>
 <body data-page="home">
 <button class="menu" id="menu" aria-label="Open menu">☰</button>
@@ -29,6 +29,7 @@
         <p>A simple assistant, not me. It answers out loud.</p>
         <button class="face" id="face" aria-label="Talk to my clone"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="skin" d="M50 12C32 12 26 29 27 46C28 62 32 74 40 82C44 87 56 87 60 82C68 74 72 62 73 46C74 29 68 12 50 12Z"/><path class="rim" d="M29 36C33 19 67 19 71 36"/><path class="rim" d="M34 41Q40 38 45 40M55 40Q60 38 66 41"/><g class="eyes"><ellipse class="eye" cx="39" cy="47" rx="4.4" ry="1.6"/><ellipse class="eye" cx="61" cy="47" rx="4.4" ry="1.6"/></g><path class="rim soft" d="M47 50Q46 61 43.5 64Q50 68 56.5 64Q54 61 53 50"/><g class="mouth"><path class="rim" d="M42 74Q50 77 58 74"/><ellipse class="mo" cx="50" cy="76" rx="6" ry=".5"/><path class="rim soft" d="M44.5 78Q50 80.5 55.5 78"/></g></svg></button>
         <span class="mono" style="color:var(--muted);font-size:10px">[ Space ] or tap the face</span>
+        <span class="mono" id="voiceNote" style="color:var(--muted);font-size:10px;display:block;margin-top:4px"></span>
       </div>
     </div>
   </section>
@@ -78,8 +79,8 @@
   <label class="vo"><input type="checkbox" id="vtog" checked> Voice replies on</label>
 </div>
 
-<script src="js/data.js"></script>
-<script src="js/main.js"></script>
+<script src="js/data.js?v=26"></script>
+<script src="js/main.js?v=26"></script>
 <script>
 (function(){
   const S=SITE;
