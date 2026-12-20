@@ -239,7 +239,7 @@ void main(){
 
     /* recorded Nigerian male voice (made once in advance); any line without a recording uses the browser voice */
     const REC = {}; let curAudio = null;
-    const USE_RECORDED = /[?&]rec=1/.test(location.search); /* preview switch: open the site with ?rec=1 to hear the recorded Michael voice; default stays the device voice until approved */
+    const USE_RECORDED = !/[?&]rec=0/.test(location.search); /* ON: recorded Michael voice for everyone (open with ?rec=0 to hear the device voice instead) */
     if (USE_RECORDED) fetch("assets/audio/manifest.json").then(r => r.ok ? r.json() : {}).then(j => Object.assign(REC, j)).catch(() => {});
     const stopAudio = () => { if (curAudio) { curAudio.onended = curAudio.onerror = null; curAudio.pause(); curAudio = null; } };
 
