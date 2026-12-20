@@ -73,15 +73,24 @@ void main(){
  float d=abs(uv.y-y);
  float rib=smoothstep(.075,0.,d)*(.5+.5*fbm(p*4.+q*2.+t*.1));
  float core=smoothstep(.018,0.,d)*.6;
- float y2=top-.03+.018*sin(p.x*2.6-t*.3+q.y*2.5);
- float d2=abs(uv.y-y2); float rib2=(smoothstep(.014,0.,d2)*.55+smoothstep(.05,0.,d2)*.16)*(.6+.4*fbm(p*3.+t*.05));
+ float rib2=0.;
  float md=distance(uv*vec2(r.x/r.y,1.),m*vec2(r.x/r.y,1.));
  float glow=smoothstep(.28,0.,md)*.18;
  float keep=smoothstep(ty+.03,ty+.12,uv.y); /* never draw over the text */
  float lum=clamp(rib*.9+core+rib2+glow*keep,0.,1.)*keep*mix(.5,1.,dark);
  vec3 bg=mix(vec3(.957,.961,.969),vec3(.051,.055,.071),dark);
  vec3 ink=mix(vec3(.50,.56,.72),vec3(.86,.88,.93),dark);
- vec3 col=mix(bg,ink,lum);
+ /* distant moon: up in the clear area, behind the ribbon */
+ vec2 cm=vec2(.78*r.x/r.y,ty+span*.80); float R=r.x<r.y?.042:.055;
+ vec2 mq=(p-cm)/R; float md2=length(mq);
+ float disc=smoothstep(1.,.95,md2);
+ float sh=.62+.38*dot(mq,vec2(-.6,.6));
+ float cr=fbm(mq*2.6+vec2(3.1,1.7));
+ vec3 mcol=mix(vec3(.62,.68,.82),vec3(.90,.92,.97),dark)*(sh*(.72+.45*cr));
+ float halo=smoothstep(3.6,1.,md2)*mix(.18,.11,dark)*(1.-disc);
+ vec3 bgm=mix(bg,mix(vec3(.62,.70,.90),vec3(.72,.80,.96),dark),halo);
+ bgm=mix(bgm,mcol,disc*mix(.6,.92,dark));
+ vec3 col=mix(bgm,ink,lum);
  vec2 sp=floor(gl_FragCoord.xy/3.);
  float s=step(.9965,h(sp))*(.5+.5*sin(t*1.5+h(sp)*40.));
  col=mix(col,ink,s*.55);
