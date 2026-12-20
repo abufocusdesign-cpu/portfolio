@@ -84,9 +84,19 @@
   const S=SITE;
   document.getElementById("statement").textContent=S.statement;
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  function scene(p,i){
+    const s=SCENES[p.slug]; if(!s) return `<div class="cover"><img src="${p.cover}" alt="${esc(p.name)} screens"></div>`;
+    const img=`<img src="${p.cover}" alt="${esc(p.name)} screens" loading="${i<2?"eager":"lazy"}">`;
+    const dev=s.device==="phone"
+      ? `<div class="dev phone"><div class="scr">${img}</div><i class="notch"></i></div>`
+      : `<div class="dev laptop"><div class="lid"><div class="scr">${img}</div></div><i class="base"></i></div>`;
+    return `<div class="cover scene${s.flip?" flip":""}" style="--bg:${s.bg};--a:${s.a};--b:${s.b};--t:${s.t};--cy:${s.cy}">
+        <div class="orbs"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="orb o4"></i><i class="cyl"></i></div>
+        <i class="floor"></i>${dev}</div>`;
+  }
   document.getElementById("workList").innerHTML=PROJECTS.map((p,i)=>`
     <a class="card rv" href="case.html?p=${p.slug}">
-      <div class="cover ${p.coverFit||""}"><img src="${p.cover}" alt="${esc(p.name)} screens" loading="${i<2?"eager":"lazy"}"></div>
+      ${scene(p,i)}
       <div class="meta">
         <div><div class="yr mono"><span>${p.sector}</span><span>${p.year}</span></div>
           <h3 style="margin-top:18px">${esc(p.name)}</h3>

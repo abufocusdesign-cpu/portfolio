@@ -311,3 +311,15 @@ window.CLONE = {
       ] }
   ]
 };
+
+
+/* Cover scenes: a tilted device floating among soft 3D shapes. Colours come from each project's own screens,
+   with one small touch of a second colour. device: laptop | phone. flip mirrors the shapes. */
+window.SCENES = {
+  "pension360":      { device: "laptop", bg: "#2f5f9e", a: "#4b8be8", b: "#b9c5d8", t: "#5fc4ea", cy: "#aebbd2", flip: false },
+  "score360":        { device: "phone",  bg: "#e5f1fb", a: "#7ec2ec", b: "#f5c546", t: "#2b6cc4", cy: "#9fd0f0", flip: false },
+  "learn360":        { device: "laptop", bg: "#c9d0e2", a: "#1f48a8", b: "#3d63bd", t: "#3fc9ae", cy: "#8fa3d6", flip: true  },
+  "attend360":       { device: "laptop", bg: "#dde5f3", a: "#1a44a0", b: "#86a3da", t: "#e0354f", cy: "#1a44a0", flip: false },
+  "dessaa-csamp":    { device: "laptop", bg: "#cbcfea", a: "#2d33a3", b: "#8c9fe0", t: "#5b9be8", cy: "#2d33a3", flip: true  },
+  "delta-tech-week": { device: "laptop", bg: "#1f3b78", a: "#3f74d6", b: "#b7c6e4", t: "#34c48b", cy: "#9fb3d9", flip: false }
+};
