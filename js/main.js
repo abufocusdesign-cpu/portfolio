@@ -144,6 +144,17 @@ void main(){
     const faces = [face, face2];
     const synth = window.speechSynthesis;
     let voiceOn = true, run = 0, rec = null, listening = false;
+
+    /* choose a man's voice: the browser and computer decide which voices exist, so pick the best male one available */
+    const MALE = [/abeo/i, /ryan/i, /guy/i, /christopher/i, /eric/i, /roger/i, /brian/i, /andrew/i, /davis/i, /prabhat/i, /mark/i, /david/i, /george/i, /james/i, /daniel/i, /alex/i, /aaron/i, /fred/i, /male/i];
+    let maleVoice = null, deepen = false;
+    function pickVoice() {
+      const vs = synth ? synth.getVoices() : []; if (!vs.length) return;
+      const en = vs.filter(v => /^en/i.test(v.lang));
+      for (const re of MALE) { const f = en.find(v => re.test(v.name) && !/female/i.test(v.name)); if (f) { maleVoice = f; deepen = false; return; } }
+      maleVoice = en.find(v => v.default) || en[0] || null; deepen = true; /* no male voice found: lower the pitch of what exists */
+    }
+    if (synth) { pickVoice(); synth.addEventListener && synth.addEventListener("voiceschanged", pickVoice); }
     const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const setState = (c, on) => faces.forEach(f => f.classList.toggle(c, on));
 
@@ -191,6 +202,9 @@ void main(){
         if (id !== run) return;
         if (i >= parts.length) { setState("talk", false); done(); return; }
         const u = new SpeechSynthesisUtterance(parts[i++]);
+        if (!maleVoice) pickVoice();
+        if (maleVoice) { u.voice = maleVoice; u.lang = maleVoice.lang; }
+        u.pitch = deepen ? .6 : .95; u.rate = .98;
         u.onstart = () => setState("talk", true);
         u.onend = next; u.onerror = () => { setState("talk", false); done(); };
         synth.speak(u);
