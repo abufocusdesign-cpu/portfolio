@@ -146,20 +146,30 @@ void main(){
     const synth = window.speechSynthesis;
     let voiceOn = true, run = 0, rec = null, listening = false;
 
-    /* choose a man's voice: the browser and computer decide which voices exist, so pick the best male one available */
-    const MALE = [/abeo/i, /ryan/i, /guy/i, /christopher/i, /eric/i, /roger/i, /brian/i, /andrew/i, /davis/i, /prabhat/i, /mark/i, /david/i, /george/i, /james/i, /daniel/i, /alex/i, /aaron/i, /fred/i, /male/i];
+    /* choose the best man's voice this device has. Order of preference: a Nigerian voice, then another African English voice,
+       then the most natural-sounding one (Edge "Natural/Online", Apple "Enhanced/Siri", Google online), then plain voices. */
+    const MALE = [/abeo/i, /chilemba/i, /elimu/i, /luke/i, /ryan/i, /guy/i, /christopher/i, /eric/i, /roger/i, /brian/i, /andrew/i, /davis/i, /prabhat/i, /aaron/i, /daniel/i, /arthur/i, /oliver/i, /alex/i, /mark/i, /david/i, /george/i, /james/i, /rishi/i, /fred/i];
+    const FEMALE = /female|\b(zira|hazel|susan|aria|jenny|sonia|libby|emma|ana|michelle|catherine|heera|eva|elsa|samantha|karen|moira|tessa|victoria|allison|ava|kate|serena|fiona|veena|nicky|joanna|salli|kendra|kimberly|ivy|leah|asilia|imani|natasha|clara|mia|molly)\b/i;
+    function chooseVoice(vs) {
+      let best = null, bestScore = 1e9;
+      vs.filter(v => /^en/i.test(v.lang || "")).forEach(v => {
+        const id = (v.name || "") + " " + (v.voiceURI || "");
+        if (FEMALE.test(id)) return;
+        let i = MALE.findIndex(re => re.test(id));
+        if (i < 0) { if (/(^|[^a-z])male([^a-z]|$)/i.test(id)) i = MALE.length; else return; } /* some Android voices only say "male" in their id */
+        const accent = /^en[-_]NG/i.test(v.lang) ? 0 : /^en[-_](KE|TZ|ZA)/i.test(v.lang) ? 20 : 100;
+        const quality = (/natural|online/i.test(id) ? 0 : /enhanced|premium|siri|neural/i.test(id) ? 30 : 60) + (/compact|novelty/i.test(id) ? 40 : 0);
+        const score = accent + quality + i;
+        if (score < bestScore) { bestScore = score; best = v; }
+      });
+      if (best) return { voice: best, deepen: false };
+      const en = vs.filter(v => /^en/i.test(v.lang || ""));
+      return { voice: en.find(v => v.default) || en[0] || null, deepen: true }; /* no male voice found: lower the pitch of what exists */
+    }
     let maleVoice = null, deepen = false;
     function pickVoice() {
       const vs = synth ? synth.getVoices() : []; if (!vs.length) return;
-      const en = vs.filter(v => /^en/i.test(v.lang) && !/female|zira|hazel|susan|aria|jenny|sonia|libby|emma|ana|michelle|catherine|heera|eva|elsa/i.test(v.name));
-      let best = null, bestScore = 1e9;
-      en.forEach(v => {
-        const i = MALE.findIndex(re => re.test(v.name)); if (i < 0) return;
-        const score = (/^en-NG/i.test(v.lang) ? 0 : 100) + (/natural|online/i.test(v.name) ? 0 : 50) + i; /* Nigerian first, then natural-sounding, then the list order */
-        if (score < bestScore) { bestScore = score; best = v; }
-      });
-      if (best) { maleVoice = best; deepen = false; return; }
-      maleVoice = vs.find(v => /^en/i.test(v.lang) && v.default) || vs.find(v => /^en/i.test(v.lang)) || null; deepen = true; /* no male voice found: lower the pitch of what exists */
+      const r = chooseVoice(vs); maleVoice = r.voice; deepen = r.deepen;
     }
     if (synth) { pickVoice(); synth.addEventListener && synth.addEventListener("voiceschanged", pickVoice); }
     const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
