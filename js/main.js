@@ -319,11 +319,23 @@ void main(){
       micB.classList.add("off");
       micB.addEventListener("click", () => showCard({ type: "text", kicker: "Microphone", title: "Voice input is not available here", body: why }));
     } else {
-      rec = new SR(); rec.lang = "en-NG"; rec.interimResults = false; rec.maxAlternatives = 5;
-      rec.onstart = () => { listening = true; micB.classList.add("on"); setState("listen", true); };
-      rec.onend = () => { listening = false; micB.classList.remove("on"); setState("listen", false); };
-      rec.onresult = e => { const alts = [...e.results[0]].map(a => a.transcript); inp.value = ""; ask(alts); };
-      rec.onerror = e => { if (e.error === "not-allowed" || e.error === "service-not-allowed") showCard({ type: "text", kicker: "Microphone", title: "Microphone is blocked", body: "Allow the microphone for this page in your browser's address bar, then tap the mic again." }); };
+      rec = new SR(); rec.lang = "en-NG"; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 5;
+      const AC = window.AudioContext || window.webkitAudioContext, idle = inp.placeholder;
+      const beep = () => { try { const c = beep.c || (beep.c = new AC()), o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; g.gain.value = .04; o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + .1); } catch (e) {} };
+      let got = false, err = "";
+      rec.onstart = () => { got = false; err = ""; listening = true; micB.classList.add("on"); setState("listen", true); inp.value = ""; inp.placeholder = "Starting the microphone..."; };
+      rec.onaudiostart = () => { inp.placeholder = "Listening... speak now"; beep(); }; /* the beep means the microphone is really open */
+      rec.onresult = e => {
+        const r = e.results[e.results.length - 1];
+        if (!r.isFinal) { inp.value = r[0].transcript; return; } /* show what it hears while you speak */
+        got = true; const alts = [...r].map(a => a.transcript); inp.value = ""; ask(alts);
+      };
+      rec.onerror = e => { err = e.error; if (e.error === "not-allowed" || e.error === "service-not-allowed") showCard({ type: "text", kicker: "Microphone", title: "Microphone is blocked", body: "Allow the microphone for this page in your browser's address bar, then tap the mic again." }); };
+      rec.onend = () => {
+        listening = false; micB.classList.remove("on"); setState("listen", false); inp.placeholder = idle;
+        if (!got && inp.value.trim()) { const t = inp.value; inp.value = ""; ask(t); return; } /* it heard words but did not finish: use them */
+        if (!got && err !== "not-allowed" && err !== "service-not-allowed" && err !== "aborted") { inp.placeholder = "I did not catch that. Tap the mic and speak right after the beep."; setTimeout(() => { if (!listening) inp.placeholder = idle; }, 5000); }
+      };
       micB.addEventListener("click", () => { if (listening) { rec.stop(); return; } if (synth) synth.cancel(); run++; setState("talk", false); try { rec.start(); } catch (e) {} });
     }
 
