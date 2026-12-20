@@ -33,24 +33,24 @@ window.PROJECTS = [
     year: "2026",
     sector: "Government",
     headline: "One traceable path for every pension file",
-    summary: "A role-based platform that moves a retiring officer's pension file from first intake through routing, custody and audit, with a clear workspace for each of twelve roles.",
+    summary: "A platform for the Delta State Government's pension body that lets pensioners and staff see the state of every pension file in their own dashboard, from first intake through routing, custody and audit.",
     cover: "assets/img/pension-intake.png",
     tags: ["Product design", "Design system", "Government"],
     facts: [
-      ["Role", "UI/UX Designer"],
-      ["Product", "Web platform for a state government"],
+      ["Role", "Lead UI/UX Designer, with one junior designer"],
+      ["Client", "Delta State Government pension body"],
       ["Methods", "Role-based flows, high-fidelity prototyping"],
       ["Tools", "Figma"]
     ],
     problem: {
-      h: "A pension file passes through many desks, and nobody could see where it was",
-      p: ["Retiring officers' files move between planning, records, finance, audit and executive offices. Each hand-off is a place where a file can stall or go missing.",
-          "The design goal was a single system where every role sees only what it needs and every step leaves a record."]
+      h: "Pensioners only found out their file had a problem after weeks of silence, and then had to travel to the office",
+      p: ["A pension file passes through many desks, from planning and records to finance, audit and the chairman's office. If something was wrong, such as a missing document or an issue with a pensioner's PFA, the pensioner often did not know until they had waited a long time with no word from the pension board.",
+          "Their only option was to go to the office in person. The goal was a platform where everyone has their own dashboard, and any issue with their pension, and every message about it, appears there."]
     },
     did: {
-      h: "I designed the workspaces for twelve roles and the shared design system behind them",
-      p: ["I mapped the roles, from pensioner and serving officer to chairman, finance, auditor and administrator, and designed a focused workspace for each.",
-          "A shared system of sign-in flows, dialogs, tables and forms keeps all twelve workspaces consistent, so staff who change roles do not have to relearn the product."]
+      h: "I led the design of the platform and built most of the system, with one junior designer",
+      p: ["As lead designer I mapped the twelve roles, from pensioner and serving officer to chairman, finance, auditor and administrator, and designed a focused dashboard for each. I worked with one junior UI/UX designer and built most of the screens and the shared system myself.",
+          "Shared sign-in flows, dialogs, tables and forms keep all twelve workspaces consistent, so staff who change roles do not have to relearn the product."]
     },
     stats: [["12", "User roles designed"], ["8", "Workspace areas for records staff"], ["1", "Shared design system"]],
     chapters: [
@@ -60,7 +60,7 @@ window.PROJECTS = [
       { h: "Batches keep a complete record of what was sent and when", p: ["Each batch has its own page, so anyone can answer the question 'was this file sent, and with what?' without phoning around."], img: "assets/img/pension-batch.png", mode: "desk", cap: "Batch details" },
       { h: "An audit trail and identity reviews build trust", p: ["Every action is logged, and identity reviews give officers a clear queue to confirm each pensioner."], img: "assets/img/pension-identity.png", mode: "desk", cap: "Identity reviews", img2: "assets/img/pension-audit.png", cap2: "Audit access on the dashboard" }
     ],
-    why: "Pensions are the last thing a person works for. When the system is clear, retirees wait less and worry less. That is the kind of design I want to do."
+    why: "Pensions are what a person works a whole career for. No retiree should have to travel to an office to learn that their file has a problem. When the system tells them first, they wait less and worry less."
   },
   {
     slug: "score360",
@@ -68,67 +68,67 @@ window.PROJECTS = [
     year: "2026",
     sector: "EdTech",
     headline: "A practice arena that makes exam prep feel like progress",
-    summary: "A mobile app and web platform for exam practice, with timed simulations, topic drills, an admin dashboard and billing.",
+    summary: "A mobile app and web platform for exam practice, with timed simulations, topic drills, a progress view, an admin dashboard and billing.",
     cover: "assets/img/score-exam.png",
     coverFit: "contain",
     tags: ["Mobile app", "Web dashboard", "EdTech"],
     facts: [
-      ["Role", "UI/UX Designer"],
+      ["Role", "Lead UI/UX Designer, with one junior designer"],
       ["Product", "Mobile app and web admin"],
       ["Methods", "Onboarding flows, gamified practice design"],
       ["Tools", "Figma"]
     ],
     problem: {
-      h: "Students prepare for big exams alone, and with little feedback",
-      p: ["Exam candidates need to practise under real conditions and also learn topic by topic. Most tools do one or the other.",
-          "The design needed to serve two moods: a serious timed simulation and a lighter, rewarding drill."]
+      h: "Students prepare for big exams alone, and parents cannot see how their child is doing",
+      p: ["Exam candidates need to practise under real conditions and also learn topic by topic. Most tools do one or the other, and show little of how a student is progressing.",
+          "Parents are often left guessing. They want to see how their child is getting on without waiting for the exam result."]
     },
     did: {
-      h: "I designed the learner app, the admin dashboard and the money screens",
-      p: ["On mobile I designed onboarding, sign-up and verification, the Practice Arena, progress and profile.",
+      h: "I led the design of the learner app, the admin dashboard and the billing screens, with one junior designer",
+      p: ["On mobile I designed onboarding, sign-up and verification, the Practice Arena, progress and profile. Because it all lives on the student's phone, progress is always one tap away, so a parent can check the phone and see what the student has been practising.",
           "On the web I designed the admin side: question bank, CBT configuration, exam management, subscriptions and billing, with invoices and receipts in both web and mobile versions."]
     },
-    stats: [["2", "Study modes: Exam and Practice"], ["4", "Exam bodies supported (JAMB, NECO, WAEC, P-UTME)"], ["2", "Surfaces: mobile app and web admin"]],
+    stats: [["2", "Study modes: Exam and Practice"], ["4", "Exam bodies supported (JAMB, NECO, WAEC, UTME)"], ["2", "Surfaces: mobile app and web admin"]],
     chapters: [
       { h: "Onboarding gets students into practice in the fewest steps", p: ["A short onboarding, sign-up and verification flow, with email and phone options and clear recovery paths, gets a student to their first question quickly."], img: "assets/img/score-onboarding.png", mode: "phone", cap: "Onboarding" },
       { h: "The Practice Arena offers two modes with two personalities", p: ["Exam Mode is a full timed simulation with navigation and flagging. Practice Mode is gamified, with instant feedback, streaks and coins. Colour separates them at a glance: blue for serious, amber for playful."], img: "assets/img/score-exam.png", mode: "phone", cap: "Practice Arena" },
       { h: "A profile that shows progress keeps students coming back", p: ["The profile brings together a student's details and progress in one calm screen."], img: "assets/img/score-profile.png", mode: "phone", cap: "Profile" },
       { h: "Billing is designed for both web and mobile", p: ["Invoices and receipts follow the same structure on a wide dashboard and a narrow phone, so a parent sees the same thing wherever they look."], img: "assets/img/score-web-invoices.png", mode: "desk", cap: "Invoices and receipts, web", img2: "assets/img/score-mobile-invoices.png", cap2: "Mobile version", mode2: "phone" }
     ],
-    why: "Many students here cannot afford private tutors. A well-designed practice tool gives them a fairer shot."
+    why: "Many students here cannot afford private tutors, and many parents do not know how to help. A practice tool that makes progress easy to see gives them a fairer shot."
   },
   {
     slug: "learn360",
     name: "Learn360",
     year: "2025",
     sector: "EdTech",
-    headline: "A learning platform for every kind of school, one system",
-    summary: "A school platform and its marketing site: curriculum, digital classroom, assessment, AI tutor, analytics and parent engagement, for nursery schools up to universities and government.",
+    headline: "One smart education platform for a whole state's schools",
+    summary: "Learn360 is the platform behind DeltaLearn, Delta State's smart education ecosystem: attendance, digital classroom, assessment and live analytics for schools, officials and parents, plus the website that explains it.",
     cover: "assets/img/learn-dashboard.png",
     tags: ["Platform", "Marketing site", "AI features"],
     facts: [
       ["Role", "UI/UX Designer"],
-      ["Product", "School platform and website"],
+      ["Product", "School platform, dashboards and website"],
       ["Methods", "Information architecture, component library"],
       ["Tools", "Figma"]
     ],
     problem: {
-      h: "A nursery, a polytechnic and a state government all need to learn, but not the same way",
-      p: ["Schools of different sizes have different needs, yet they share one product. The challenge was to present a big platform clearly to each audience.",
-          "The website had to explain the platform simply, and the product had to feel familiar to teachers, learners and parents."]
+      h: "Attendance, lessons, assessment and reporting lived in separate places, so nobody had the whole picture",
+      p: ["A state education system has head teachers, teachers, pupils, parents and officials, all needing different views of the same schools. Without one connected system, attendance, lesson delivery and results are hard to track and report.",
+          "The platform and its website needed to make that whole system understandable at a glance, and trustworthy enough for a government to put its name on."]
     },
     did: {
-      h: "I designed the product portals and the site that explains them",
-      p: ["I designed the Learner Portal and dashboards, then the marketing site with a page for each product area and each type of school.",
-          "A shared colour system and component set keep the site, portals and related products looking like one family."]
+      h: "I designed the whole product: the learner portal, the dashboards and the landing website",
+      p: ["I designed the Learner Portal and the dashboards, and the Learn360 website that introduces the platform, with a page for each product area and each type of school. That includes the home page, with its three pillars of attendance, classroom and assessment, and an AI education assistant concept for students, teachers and parents.",
+          "A shared colour system and component set keep the website, the portals and the related products, Score360 and Attend360, looking like one family even though each does a different job."]
     },
     stats: [["8", "Product areas, from curriculum to AI tutor"], ["7", "Audience pages, nursery schools to government"], ["3", "Related products in one family"]],
     chapters: [
-      { h: "The home page tells one clear story first", p: ["The home page leads with what the platform does and who it is for, then lets visitors go deeper by product area."], img: "assets/img/learn-home.png", mode: "tall", cap: "Home page (scroll inside the frame)" },
+      { h: "The home page tells one clear story first", p: ["The home page opens with a single promise: Transforming Education. Empowering Every Learner. Building the Future. It then explains the platform through four ideas, smart learning, attendance, assessment and analytics, and three pillars that visitors can open for detail."], img: "assets/img/learn-home.png", mode: "tall", cap: "Home page (scroll inside the frame)" },
       { h: "Solutions pages speak each school's language", p: ["A smart-schools page and pages for each type of institution describe the platform in terms those schools recognise."], img: "assets/img/learn-schools.png", mode: "tall", cap: "Smart schools page" },
       { h: "Dashboards turn data into the next action", p: ["The learner, school and attendance dashboards share a left navigation and card pattern, so moving between them feels natural."], img: "assets/img/learn-dashboard.png", mode: "tall", cap: "Learner, school and attendance dashboards" }
     ],
-    why: "Good education tools should work in a small school in Asaba as well as a big campus. Clarity is what makes that possible."
+    why: "Education tools should work for a small school in Delta State as well as a big campus, and for the parent as well as the minister. Clarity is what makes that possible."
   },
   {
     slug: "attend360",
@@ -141,7 +141,7 @@ window.PROJECTS = [
     tags: ["SaaS", "Dashboard", "Workforce"],
     facts: [
       ["Role", "UI/UX Designer"],
-      ["Product", "Corporate web dashboard"],
+      ["Product", "Corporate web dashboard, live and in use"],
       ["Methods", "Dashboard design, data visualisation"],
       ["Tools", "Figma"]
     ],
@@ -169,8 +169,8 @@ window.PROJECTS = [
     name: "DESSAA and CSAMP",
     year: "2025",
     sector: "Government",
-    headline: "Making an outdoor advertising permit as simple as five steps",
-    summary: "The official website for Delta State's signage and advertisement agency, and the CSAMP portal where businesses apply for and renew permits.",
+    headline: "Putting every sign and billboard in Delta State on one official record",
+    summary: "The official website for Delta State's signage and advertisement agency, and the CSAMP portal where businesses register, pay, apply for and renew permits.",
     cover: "assets/img/dessaa-permits.png",
     tags: ["Government", "Website", "Portal"],
     facts: [
@@ -180,23 +180,23 @@ window.PROJECTS = [
       ["Tools", "Figma"]
     ],
     problem: {
-      h: "A permit is simple in law and confusing in practice",
-      p: ["Businesses and advertisers must get permits for signs and billboards. The rules, categories and fees were hard to find and understand.",
-          "The website needed to explain the rules clearly and send people to the right permit."]
+      h: "The government had no proper record of the signs and billboards in the state",
+      p: ["There was no proper central record for the government to see: how many signs there are, where they stand, and who owns them. Owners' details were scattered, which made payment, enforcement and renewal hard to manage.",
+          "The government wanted a system where billboard owners pay into the state's central account and every sign and its owner is recorded in one place, easy to find and easy to renew."]
     },
     did: {
-      h: "I designed the agency website and the journeys that lead into the permit portal",
-      p: ["I designed 13 pages: landing, about, mandate, laws and guidelines, leadership, services, permit categories, gallery, news, events, FAQs, contact and a page to report illegal signage.",
-          "Every page leads back to the same action: start or renew a permit."]
+      h: "I designed the agency website, the CSAMP permit portal screens, and the rules, categories and fees that explain them",
+      p: ["I designed the portal screens where businesses register, apply, pay and renew, and the website that explains the rules, the permit categories and the fees in plain language.",
+          "The website has 13 pages: landing, about, mandate, laws and guidelines, leadership, services, permit categories, gallery, news, events, FAQs, contact and a page to report illegal signage. Every page leads back to one action: start or renew a permit."]
     },
-    stats: [["13", "Pages designed"], ["4", "Permit categories explained"], ["5", "Steps from registration to issuance"]],
+    stats: [["13", "Website pages designed"], ["4", "Permit categories explained"], ["5", "Steps from registration to issuance"]],
     chapters: [
       { h: "The landing page puts the main job first", p: ["A visitor sees who the agency is and can go straight to the portal login."], img: "assets/img/dessaa-landing.png", mode: "tall", cap: "Landing page (scroll inside the frame)" },
       { h: "Permit categories turn legal terms into plain choices", p: ["First-party signage, third-party advertising, mobile branding and temporary ads each get a card with what it covers."], img: "assets/img/dessaa-permits.png", mode: "tall", cap: "Permit categories and the 5-step process" },
       { h: "Five steps show the whole process before anyone starts", p: ["Registration, submission, inspection, assessment and issuance are shown as a simple line, so applicants know what is coming. Renewal alerts and express payment answer the next question: what about next year?"], img: "assets/img/dessaa-services.png", mode: "tall", cap: "Services" },
       { h: "Reporting illegal signage is easy for citizens", p: ["A dedicated page lets any resident report a problem, which supports the agency's enforcement work."], img: "assets/img/dessaa-report.png", mode: "tall", cap: "Report illegal signage" }
     ],
-    why: "Government services should respect people's time. A clear permit process is a small but real example of that."
+    why: "Public money and public space should be managed openly. A clear record of every sign, and an easy way to pay and renew, helps both the government and the people who do business honestly."
   },
   {
     slug: "delta-tech-week",
@@ -204,11 +204,11 @@ window.PROJECTS = [
     year: "2025",
     sector: "Event tech",
     headline: "A festival site that makes a first-ever event feel established",
-    summary: "The website and brand for Delta Tech Week 2025, the inaugural flagship technology festival organised by the Delta State Government, with registration and sponsor journeys.",
+    summary: "The website and registration for Delta Tech Week 2025, the inaugural flagship technology festival organised by the Delta State Government, with attendee and sponsor journeys.",
     cover: "assets/img/dtw-hero.png",
-    tags: ["Event", "Brand", "Website"],
+    tags: ["Event", "Website", "Registration"],
     facts: [
-      ["Role", "UI/UX Designer"],
+      ["Role", "UI/UX Designer for the website and registration"],
       ["Product", "Event website and registration"],
       ["Methods", "Landing page design, responsive design"],
       ["Tools", "Figma"]
@@ -220,15 +220,15 @@ window.PROJECTS = [
     },
     did: {
       h: "I designed the landing page, registration flow and mobile experience",
-      p: ["I designed the landing page through several rounds into a final version, a registration page and variations of the hero for different audiences.",
-          "The brand system is documented in the file, so colours, shapes and type stay consistent."]
+      p: ["I designed the whole website: the landing page, taken through several rounds into the version that went live, the registration process, and hero variations for different audiences, including the one the event used.",
+          "The brand identity, including the logo and the ribbon, was created by the event's brand designer. My job was to turn it into a website that works on desktop and phone."]
     },
     stats: [["6", "Days, 1 to 6 December 2025"], ["4", "Mobile hero explorations"], ["2", "Primary calls to action: attend and sponsor"]],
     chapters: [
-      { h: "The hero sells the date and gives two clear actions", p: ["A countdown, the dates and two buttons, Register to Attend and Become a Sponsor, tell visitors what to do within seconds. The ribbon shape from the brand carries energy across the page."], img: "assets/img/dtw-hero.png", mode: "desk", cap: "Hero" },
+      { h: "The hero sells the date and gives two clear actions", p: ["A countdown, the dates and two buttons, Register to Attend and Become a Sponsor, tell visitors what to do within seconds. The brand's ribbon shape carries energy across the page."], img: "assets/img/dtw-hero.png", mode: "desk", cap: "Hero" },
       { h: "The full landing page follows the visitor's questions", p: ["About, timeline, tickets, sponsors, partners and merchandise follow the order people ask about them."], img: "assets/img/dtw-landing.png", mode: "tall", cap: "Landing page (scroll inside the frame)" },
       { h: "Registration is short so more people finish it", p: ["The registration page keeps the form focused on the essentials."], img: "assets/img/dtw-register.png", mode: "tall", cap: "Registration" },
-      { h: "A brand system keeps everything consistent on desktop and phone", p: ["Colours, type and the ribbon motif are documented, then applied to mobile hero options."], img: "assets/img/dtw-brand.png", mode: "tall", cap: "Brand identity", img2: "assets/img/dtw-mobile.png", cap2: "Mobile hero", mode2: "phone" }
+      { h: "The brand identity carries from desktop to phone", p: ["Working from the brand designer's identity, I applied the colours, type and ribbon motif to the website and to the mobile hero options."], img: "assets/img/dtw-brand.png", mode: "tall", cap: "Brand identity by the event's brand designer", img2: "assets/img/dtw-mobile.png", cap2: "Mobile hero", mode2: "phone" }
     ],
     why: "Events like this show young people in Delta State that technology is for them. I am proud to have helped it look as ambitious as it is."
   }
@@ -257,11 +257,11 @@ window.CLONE = {
     { k: ["who are", "about you", "yourself", "introduce"], a: "I'm Abubakar Mohammed Danladi, a product designer focused on UI and UX, based in Delta, Nigeria. I have four years of experience designing for government, education and SaaS." },
     { k: ["your work", "projects", "case stud", "portfolio", "show me"], a: "My featured work is Pension360, SCORE360, Learn360, Attend360, the DESSAA permit platform, and Delta Tech Week. Open any card in the Work section to read the case study." },
     { k: ["pension"], a: "Pension360 is a government platform that tracks a pension file from intake to audit, with a workspace for each of twelve roles." },
-    { k: ["score"], a: "SCORE360 is an exam practice app with a timed exam mode and a gamified practice mode, plus a web admin dashboard." },
-    { k: ["learn"], a: "Learn360 is a learning platform for schools of every size, with curriculum, digital classroom, assessment, an AI tutor and analytics." },
+    { k: ["score"], a: "SCORE360 is an exam practice app with a timed exam mode and a gamified practice mode, with a progress view that parents can check on the student's phone, plus a web admin dashboard." },
+    { k: ["learn"], a: "Learn360 is the platform behind DeltaLearn, Delta State's smart education system, with attendance, digital classroom, assessment and analytics. I designed the portals, dashboards and the website." },
     { k: ["attend"], a: "Attend360 is a corporate attendance product that shows presence, lateness, absence, leave and overtime at a glance." },
-    { k: ["dessaa", "csamp", "permit", "signage"], a: "For Delta State's signage agency I designed the website and the journeys into the CSAMP permit portal, including a five step permit process." },
-    { k: ["tech week", "dtw", "festival", "event"], a: "Delta Tech Week 2025 was the inaugural technology festival. I designed its landing page, registration flow and mobile experience." },
+    { k: ["dessaa", "csamp", "permit", "signage"], a: "For Delta State's signage agency I designed the website and the CSAMP permit portal, so every sign and its owner is on one record, and owners can pay and renew in one place." },
+    { k: ["tech week", "dtw", "festival", "event"], a: "Delta Tech Week 2025 was the inaugural technology festival. I designed its website, registration process and mobile experience. The brand identity was by a separate brand designer." },
     { k: ["experience", "years", "career", "background"], a: "I have designed interfaces for four years, across edtech, foodtech, SaaS, government, real estate and event tech. I started at Schoolville and grew into owning the design work." },
     { k: ["skill", "tool", "figma", "stack"], a: "I work in Figma, Miro, Sketch and Adobe XD. My skills are wireframing, prototyping, design systems, user research and usability testing." },
     { k: ["mentor", "teach", "student", "train"], a: "I teach and mentor. I have trained over a hundred students through live design projects." },
