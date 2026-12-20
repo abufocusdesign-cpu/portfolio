@@ -60,7 +60,7 @@
     if (gl) {
       const vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
       const fs = `precision highp float;
-uniform vec2 r;uniform float t;uniform float dark;uniform vec2 m;
+uniform vec2 r;uniform float t;uniform float dark;uniform vec2 m;uniform float ty;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
@@ -68,16 +68,16 @@ float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.;a*=.5;}re
 void main(){
  vec2 uv=gl_FragCoord.xy/r;vec2 p=uv;p.x*=r.x/r.y;
  vec2 q=vec2(fbm(p*1.4+t*.05),fbm(p*1.4+vec2(5.2,1.3)-t*.04));
- float base=r.x<r.y?.78:.66;
- float y=base+.07*sin(p.x*2.1+t*.3+q.x*3.)+.05*(q.y-.5);
+ float top=.90; float span=top-ty; float base=ty+span*.55; float amp=span*.5;
+ float y=base+amp*(.16*sin(p.x*2.1+t*.3+q.x*3.)+.12*(q.y-.5));
  float d=abs(uv.y-y);
  float rib=smoothstep(.075,0.,d)*(.5+.5*fbm(p*4.+q*2.+t*.1));
  float core=smoothstep(.018,0.,d)*.6;
- float y2=(r.x<r.y?.92:.86)+.04*sin(p.x*1.5-t*.25+q.y*2.5);
+ float y2=ty+span*.9+span*.03*sin(p.x*1.5-t*.25+q.y*2.5);
  float rib2=smoothstep(.045,0.,abs(uv.y-y2))*.3*fbm(p*3.+t*.05);
  float md=distance(uv*vec2(r.x/r.y,1.),m*vec2(r.x/r.y,1.));
  float glow=smoothstep(.28,0.,md)*.18;
- float keep=smoothstep(.42,.58,uv.y); /* never draw over the text zone */
+ float keep=smoothstep(ty+.03,ty+.12,uv.y); /* never draw over the text */
  float lum=clamp(rib*.9+core+rib2+glow*keep,0.,1.)*keep*mix(.5,1.,dark);
  vec3 bg=mix(vec3(.957,.961,.969),vec3(.051,.055,.071),dark);
  vec3 ink=mix(vec3(.50,.56,.72),vec3(.86,.88,.93),dark);
@@ -98,21 +98,24 @@ void main(){
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
         const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
         const U = n => gl.getUniformLocation(pr, n);
-        const uR = U("r"), uT = U("t"), uD = U("dark"), uM = U("m");
-        let mx = .7, my = .4, dk = isDark() ? 1 : 0, vis = true;
+        const uR = U("r"), uT = U("t"), uD = U("dark"), uM = U("m"), uTY = U("ty");
+        let mx = .7, my = .4, dk = isDark() ? 1 : 0, vis = true, ty = .5;
+        const inner = cv.parentElement.querySelector(".inner");
+        const place = () => { if (!inner) return; const cb = cv.getBoundingClientRect(), ib = inner.getBoundingClientRect(); ty = Math.min(.8, Math.max(.2, 1 - (ib.top - cb.top) / Math.max(1, cb.height))); };
         const rs = () => { const k = Math.min(devicePixelRatio || 1, 1.5); cv.width = cv.clientWidth * k; cv.height = cv.clientHeight * k; gl.viewport(0, 0, cv.width, cv.height); };
-        rs(); addEventListener("resize", rs);
+        rs(); place(); addEventListener("resize", () => { rs(); place(); }); addEventListener("load", place); if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
         cv.parentElement.addEventListener("pointermove", e => { const b = cv.getBoundingClientRect(); mx = (e.clientX - b.left) / b.width; my = 1 - (e.clientY - b.top) / b.height; });
         new IntersectionObserver(e => vis = e[0].isIntersecting).observe(cv);
         /* If the computer asks for reduced motion (Windows "animation effects" off), drift slowly instead of freezing. */
         const slow = matchMedia("(prefers-reduced-motion: reduce)").matches ? .3 : 1;
-        const t0 = performance.now();
+        const t0 = performance.now(); let last = t0;
         const frame = () => {
           if (vis) {
-            dk += ((isDark() ? 1 : 0) - dk) * .08; // smooth theme fade
+            const now = performance.now(), dt = Math.min(.25, (now - last) / 1000); last = now;
+            dk += ((isDark() ? 1 : 0) - dk) * (1 - Math.exp(-dt * 7)); // smooth theme fade, same speed on any frame rate
             gl.uniform2f(uR, cv.width, cv.height);
             gl.uniform1f(uT, 3 + (performance.now() - t0) / 1000 * slow);
-            gl.uniform1f(uD, dk); gl.uniform2f(uM, mx, my);
+            gl.uniform1f(uD, dk); gl.uniform2f(uM, mx, my); gl.uniform1f(uTY, ty);
             gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
           }
           requestAnimationFrame(frame);
