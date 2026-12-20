@@ -217,7 +217,8 @@ void main(){
 
     /* recorded Nigerian male voice (made once in advance); any line without a recording uses the browser voice */
     const REC = {}; let curAudio = null;
-    fetch("assets/audio/manifest.json").then(r => r.ok ? r.json() : {}).then(j => Object.assign(REC, j)).catch(() => {});
+    const USE_RECORDED = false; /* switched off: the Jude recordings did not sound right. Set to true when a good recorded voice is ready. */
+    if (USE_RECORDED) fetch("assets/audio/manifest.json").then(r => r.ok ? r.json() : {}).then(j => Object.assign(REC, j)).catch(() => {});
     const stopAudio = () => { if (curAudio) { curAudio.onended = curAudio.onerror = null; curAudio.pause(); curAudio = null; } };
 
     /* speaking, in short chunks (some browsers cut long speech) */
