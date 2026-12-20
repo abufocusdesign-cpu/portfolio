@@ -239,7 +239,7 @@ void main(){
 
     /* recorded Nigerian male voice (made once in advance); any line without a recording uses the browser voice */
     const REC = {}; let curAudio = null;
-    const USE_RECORDED = false; /* switched off: the Jude recordings did not sound right. Set to true when a good recorded voice is ready. */
+    const USE_RECORDED = /[?&]rec=1/.test(location.search); /* preview switch: open the site with ?rec=1 to hear the recorded Michael voice; default stays the device voice until approved */
     if (USE_RECORDED) fetch("assets/audio/manifest.json").then(r => r.ok ? r.json() : {}).then(j => Object.assign(REC, j)).catch(() => {});
     const stopAudio = () => { if (curAudio) { curAudio.onended = curAudio.onerror = null; curAudio.pause(); curAudio = null; } };
 
@@ -247,7 +247,7 @@ void main(){
     function speakText(text, done) {
       if (voiceOn && REC[text]) {
         const id = run, a = new Audio("assets/audio/" + REC[text]); curAudio = a;
-        a.playbackRate = .9; a.preservesPitch = true; a.webkitPreservesPitch = true; a.volume = 1; /* a little slower, same pitch */
+        a.playbackRate = 1; a.preservesPitch = true; a.webkitPreservesPitch = true; a.volume = 1; /* a little slower, same pitch */
         a.onplay = () => setState("talk", true);
         a.onended = () => { curAudio = null; setState("talk", false); if (id === run) done(); };
         a.onerror = () => { curAudio = null; setState("talk", false); delete REC[text]; if (id === run) speakText(text, done); }; /* no file: use the browser voice */
