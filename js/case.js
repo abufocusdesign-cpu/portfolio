@@ -26,6 +26,7 @@
     <h1>${esc(p.headline)}</h1>
     <p class="lead">${esc(p.summary)}</p>
     <div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
+    ${p.live ? `<p style="margin-top:24px"><a class="btn" href="${esc(p.live)}" target="_blank" rel="noopener noreferrer">View live site ↗</a></p>` : ""}
     <div class="hero-img rv"><img src="${p.cover}" alt="${esc(p.name)} overview" data-zoom></div>
     <dl class="facts">${p.facts.map(f => `<div><dt class="mono">${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join("")}</dl>
 

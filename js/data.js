@@ -15,7 +15,8 @@ window.SITE = {
   about: [
     "For the past 4 years I have been designing interfaces that remove the frustrations users meet, even under tight deadlines. I iterate fast, work independently and collaborate well with developers, product managers, branding and support teams.",
     "My work spans EdTech, FoodTech, SaaS, Government, Public Sector, Real Estate and Event Tech. I started as a UI/UX designer at Schoolville, an edtech and digital product consultancy, running user research, wireframes and prototypes, and grew into owning the design work for its products.",
-    "Outside the screen I mentor and teach. I have trained 100+ students through live design projects, and I believe human-centred, tech-driven design can change lives, especially across Africa."
+    "My ability to iterate fast and work independently took the number of projects I delivered to 31 within a year, and saved my organisation the cost of hiring more designers.",
+    "Outside the screen I mentor and teach. I have mentored over 200 designers and trained students through live design projects, and I believe human-centred, tech-driven design can change lives, especially across Africa."
   ],
   skills: [
     ["Design tools", "Figma · Miro · Sketch · Adobe XD"],
@@ -33,32 +34,32 @@ window.PROJECTS = [
     year: "2026",
     sector: "Government",
     headline: "One traceable path for every pension file",
-    summary: "A platform for the Delta State Government's pension body that lets pensioners and staff see the state of every pension file in their own dashboard, from first intake through routing, custody and audit.",
+    summary: "An external-facing platform for the Delta State Bureau of State Pensions that gives pensioners, serving officers and staff their own dashboard, so everyone can see where a pension file stands without writing letters or travelling to the office.",
     cover: "assets/img/pension-intake.png",
     tags: ["Product design", "Design system", "Government"],
     facts: [
       ["Role", "Lead UI/UX Designer, with one junior designer"],
-      ["Client", "Delta State Government pension body"],
+      ["Client", "Delta State Bureau of State Pensions"],
       ["Methods", "Role-based flows, high-fidelity prototyping"],
       ["Tools", "Figma"]
     ],
     problem: {
-      h: "Pensioners only found out their file had a problem after weeks of silence, and then had to travel to the office",
-      p: ["A pension file passes through many desks, from planning and records to finance, audit and the chairman's office. If something was wrong, such as a missing document or an issue with a pensioner's PFA, the pensioner often did not know until they had waited a long time with no word from the pension board.",
-          "Their only option was to go to the office in person. The goal was a platform where everyone has their own dashboard, and any issue with their pension, and every message about it, appears there."]
+      h: "The Bureau's system served only its own staff, so pensioners had to write or travel just to ask where their file was",
+      p: ["A pension file passes through many desks, from planning and records to the Secretary and Chairman, finance, audit and public relations. The Bureau's existing software supported its staff well, but pensioners and serving officers had no access to it. A pensioner could not tell whether the file was awaiting approval, under vetting or ready for payment, and often heard nothing until the last step.",
+          "That meant long, costly journeys for elderly pensioners, many of whom no longer live in Delta State, and repeat visits for a simple status check. Serving officers had no view of their pension position, so problems such as missing remittances or wrong PFA details surfaced late. Pensioners even had to visit the office every month just to prove they were still alive and eligible."]
     },
     did: {
       h: "I led the design of the platform and built most of the system, with one junior designer",
-      p: ["As lead designer I mapped the twelve roles, from pensioner and serving officer to chairman, finance, auditor and administrator, and designed a focused dashboard for each. I worked with one junior UI/UX designer and built most of the screens and the shared system myself.",
+      p: ["As lead designer I mapped the twelve roles, from pensioner and serving officer to secretary, chairman, finance, auditor and administrator, and designed a focused dashboard for each, so that everyone sees their own file, issues and messages in one place. I worked with one junior UI/UX designer and built most of the screens and the shared system myself.",
           "Shared sign-in flows, dialogs, tables and forms keep all twelve workspaces consistent, so staff who change roles do not have to relearn the product."]
     },
-    stats: [["12", "User roles designed"], ["8", "Workspace areas for records staff"], ["1", "Shared design system"]],
+    stats: [["12", "User roles designed"], ["13", "Stages of the pension journey made visible"], ["3", "Ways to verify without a monthly visit"]],
     chapters: [
       { h: "Every journey starts with who is signing in", p: ["Staff and pensioners enter through clear sign-in flows with code verification, so access matches the role from the first screen."], img: "assets/img/pension-signin.png", mode: "desk", cap: "Staff sign-in" },
       { h: "Intake checks the nominal roll so officers cannot mistype a record", p: ["When a clerk enters an employee number, name and service details fill in from the nominal roll and are locked. The clerk only adds what is genuinely new: the approval letter and the date received."], img: "assets/img/pension-intake.png", mode: "desk", cap: "New intake" },
       { h: "Routing and custody show who holds a file right now", p: ["A routing queue and a custody view make the location of every file visible, and ready files can be grouped into batches."], img: "assets/img/pension-custody.png", mode: "desk", cap: "Custody and batching" },
       { h: "Batches keep a complete record of what was sent and when", p: ["Each batch has its own page, so anyone can answer the question 'was this file sent, and with what?' without phoning around."], img: "assets/img/pension-batch.png", mode: "desk", cap: "Batch details" },
-      { h: "An audit trail and identity reviews build trust", p: ["Every action is logged, and identity reviews give officers a clear queue to confirm each pensioner."], img: "assets/img/pension-identity.png", mode: "desk", cap: "Identity reviews", img2: "assets/img/pension-audit.png", cap2: "Audit access on the dashboard" }
+      { h: "Monthly verification no longer needs a monthly trip", p: ["Pensioners can confirm they are alive and eligible from their dashboard through live face verification, or a scheduled video call with an administrator. A physical visit is needed only after repeated missed verifications. Unsuccessful or suspicious attempts are flagged into a review queue for staff, and an audit trail records who did what and when."], img: "assets/img/pension-identity.png", mode: "desk", cap: "Identity reviews", img2: "assets/img/pension-audit.png", cap2: "Audit access on the dashboard" }
     ],
     why: "Pensions are what a person works a whole career for. No retiree should have to travel to an office to learn that their file has a problem. When the system tells them first, they wait less and worry less."
   },
@@ -132,6 +133,7 @@ window.PROJECTS = [
   },
   {
     slug: "attend360",
+    live: "https://attend360.deltalearn.ng/",
     name: "Attend360",
     year: "2026",
     sector: "SaaS",
@@ -166,6 +168,7 @@ window.PROJECTS = [
   },
   {
     slug: "dessaa-csamp",
+    live: "https://csamp.dessaa.dl.gov.ng/",
     name: "DESSAA and CSAMP",
     year: "2025",
     sector: "Government",
@@ -240,7 +243,7 @@ window.EARLIER = [
   { name: "Delta Tech Experience (DTX 2025)", line: "Event design for the technology experience.", year: "2025", url: null },
   { name: "TechTaste Limited", line: "Health-focused food brand website with ordering, delivery and reservations.", year: "2025", url: null },
   { name: "Schoolville Platform Revamp", line: "Website and dashboards redesigned for clearer navigation.", year: "2025", url: null },
-  { name: "ICT-YEP M.O.R.E", line: "Application portal, admin dashboard and learning module for a state youth programme.", year: "2024", url: null },
+  { name: "ICT-YEP M.O.R.E", line: "Application portal, admin dashboard and learning module for a state youth programme, designed in one week.", year: "2024", url: null },
   { name: "Oghara Polytechnic", line: "Institution website and student portal redesign.", year: "2024", url: null },
   { name: "MIC Property Management", line: "Property listings and rentals website.", year: "2024", url: null },
   { name: "H.E.R.C.A.A.M Africa", line: "Exhibition and networking platform for 7 industry groups.", year: "2023", url: null },
@@ -256,7 +259,7 @@ window.CLONE = {
     { k: ["contact", "email", "phone", "reach", "hire", "call", "whatsapp"], a: "You can email me at abufocusdesign@gmail.com or call 0 8 0 6 1 6 3 7 7 0 2. I'm open to remote, hybrid or on-site roles." },
     { k: ["who are", "about you", "yourself", "introduce"], a: "I'm Abubakar Mohammed Danladi, a product designer focused on UI and UX, based in Delta, Nigeria. I have four years of experience designing for government, education and SaaS." },
     { k: ["your work", "projects", "case stud", "portfolio", "show me"], a: "My featured work is Pension360, SCORE360, Learn360, Attend360, the DESSAA permit platform, and Delta Tech Week. Open any card in the Work section to read the case study." },
-    { k: ["pension"], a: "Pension360 is a government platform that tracks a pension file from intake to audit, with a workspace for each of twelve roles." },
+    { k: ["pension"], a: "Pension360 is a platform for the Delta State Bureau of State Pensions. It gives pensioners, serving officers and staff their own dashboards, so nobody has to travel just to ask where a file is. I led the design, with one junior designer." },
     { k: ["score"], a: "SCORE360 is an exam practice app with a timed exam mode and a gamified practice mode, with a progress view that parents can check on the student's phone, plus a web admin dashboard." },
     { k: ["learn"], a: "Learn360 is the platform behind DeltaLearn, Delta State's smart education system, with attendance, digital classroom, assessment and analytics. I designed the portals, dashboards and the website." },
     { k: ["attend"], a: "Attend360 is a corporate attendance product that shows presence, lateness, absence, leave and overtime at a glance." },
@@ -264,7 +267,7 @@ window.CLONE = {
     { k: ["tech week", "dtw", "festival", "event"], a: "Delta Tech Week 2025 was the inaugural technology festival. I designed its website, registration process and mobile experience. The brand identity was by a separate brand designer." },
     { k: ["experience", "years", "career", "background"], a: "I have designed interfaces for four years, across edtech, foodtech, SaaS, government, real estate and event tech. I started at Schoolville and grew into owning the design work." },
     { k: ["skill", "tool", "figma", "stack"], a: "I work in Figma, Miro, Sketch and Adobe XD. My skills are wireframing, prototyping, design systems, user research and usability testing." },
-    { k: ["mentor", "teach", "student", "train"], a: "I teach and mentor. I have trained over a hundred students through live design projects." },
+    { k: ["mentor", "teach", "student", "train"], a: "I teach and mentor. I have mentored over two hundred designers and trained students through live design projects." },
     { k: ["location", "where", "live", "based", "nigeria"], a: "I'm based in Delta, Nigeria, and open to remote work." },
     { k: ["education", "degree", "school", "university"], a: "I have a bachelor's degree in Counselling Psychology, which shapes how I think about users." }
   ]
