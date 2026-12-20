@@ -222,8 +222,21 @@ void main(){
       next();
     }
 
+    /* speech recognition spells the name many ways (Abu Bakar, Aboubacar, Abubaker...): treat close spellings as the name */
+    function lev(a, b) { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
+      for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1)); return d[a.length][b.length]; }
+    function fixName(q) {
+      const w = q.split(/\s+/), out = [], clean = s => (s || "").replace(/[^a-z]/gi, "").toLowerCase();
+      for (let i = 0; i < w.length; i++) {
+        const a = clean(w[i]), two = a + clean(w[i + 1]);
+        if (a[0] === "a" && a.length >= 5 && lev(a, "abubakar") <= 3) { out.push("Abubakar" + (/[?.!,]$/.test(w[i]) ? w[i].slice(-1) : "")); continue; }
+        if (a[0] === "a" && a.length >= 2 && w[i + 1] && lev(two, "abubakar") <= 3) { out.push("Abubakar" + (/[?.!,]$/.test(w[i + 1]) ? w[i + 1].slice(-1) : "")); i++; continue; }
+        out.push(w[i]);
+      }
+      return out.join(" ");
+    }
     function ask(q) {
-      q = q.trim(); if (!q) return;
+      q = fixName(q.trim()); if (!q) return;
       cards.innerHTML = ""; showCard(q, "you");
       const s = q.toLowerCase();
       const t = C.topics.find(t => t.k.some(k => s.includes(k))) || C.fallback;

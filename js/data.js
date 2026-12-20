@@ -298,7 +298,7 @@ window.CLONE = {
       steps: [{ say: "I have a bachelor's degree in Counselling Psychology from Ibrahim Badamasi Babangida University, which shapes how I think about users.", card: { type: "text", kicker: "Education", title: "B.Sc. Counselling Psychology", body: "Ibrahim Badamasi Babangida University, 2011 to 2015." } }] },
     { k: ["work", "project", "portfolio", "case stud", "show me", "see your", "built", "designed"], go: "#work",
       steps: [{ say: "Here is my selected work. These are six products across government, education and SaaS. Tap any one to read its case study.", card: { type: "projects" } }] },
-    { k: ["abubakar", "yourself", "your story", "about you", "who are", "who is", "about him", "background", "career", "experience", "journey", "company", "companies", "story"], go: "#about",
+    { k: ["abubakar", "yourself", "your story", "about you", "who are", "who is", "about him", "background", "career", "experience", "journey", "company", "companies", "story", "tell me about", "about this person", "the designer", "who he"], go: "#about",
       steps: [
         { say: "I'm Abubakar Mohammed Danladi, a product designer in Delta, Nigeria. For four years I've designed interfaces that balance usability, accessibility and visual appeal, and remove the frustrations users meet, even under tight deadlines.",
           card: { type: "text", kicker: "Story · 1 of 4", title: "Who I am", body: "Product designer (UI/UX), Delta, Nigeria. Four years designing for government, education and SaaS." } },
