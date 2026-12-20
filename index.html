@@ -66,12 +66,15 @@
   <footer class="mono"><span id="copy"></span><span>Delta, Nigeria · Open to remote, hybrid or on-site roles</span></footer>
 </main>
 
-<div class="panel" id="panel" role="dialog" aria-label="Talk to my clone">
-  <header><b class="mono">Clone · v1</b><button class="x" aria-label="Close">×</button></header>
-  <div class="log" aria-live="polite"></div>
-  <div class="chips"><button>What do you do?</button><button>Show me your work</button><button>How can I contact you?</button><button>What are your skills?</button></div>
-  <label class="vo"><input type="checkbox" class="vtog" checked style="width:auto"> Voice on</label>
-  <form><input placeholder="Ask a question" aria-label="Your question"><button class="btn" type="submit">Ask</button></form>
+<div class="dock" id="dock" role="dialog" aria-label="Talk to my clone">
+  <div class="cards" id="cards" aria-live="polite"></div>
+  <div class="chips"><button>Tell me about Abubakar</button><button>Show me your work</button><button>How can I contact you?</button><button>What are your skills?</button></div>
+  <div class="bar">
+    <span class="face sm" id="face2" aria-hidden="true"><i></i><i></i><em></em></span>
+    <form id="askForm"><input id="askIn" placeholder="Ask me anything" aria-label="Your question" autocomplete="off"><button type="button" class="mic" id="mic" aria-label="Talk with your voice"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="btn" type="submit">Ask</button></form>
+    <button class="x" id="dockX" aria-label="Close">×</button>
+  </div>
+  <label class="vo"><input type="checkbox" id="vtog" checked> Voice replies on</label>
 </div>
 
 <script src="js/data.js"></script>

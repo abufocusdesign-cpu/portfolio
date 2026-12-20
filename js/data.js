@@ -255,24 +255,59 @@ window.EARLIER = [
   { name: "Foodville", line: "Food and grocery app with a Safe Box delivery feature.", year: "2023", url: null }
 ];
 
-/* Answers for "Talk to my clone" (version 1: no AI, no keys). First matching topic wins. */
+/* "Talk to my clone" content (version 1: no AI service, no keys).
+   Each topic: k = words that trigger it; steps = what it says + the pop-up card shown with it;
+   go = section to scroll to; hl = project card to highlight. First matching topic wins. */
 window.CLONE = {
-  intro: "Hi, I'm the digital version of Abubakar. Ask me about my work, my experience, or how to reach me.",
-  fallback: "I'm a simple assistant, so I may not have that. Try asking about my work, experience, skills, mentoring, or contact details.",
+  intro: [
+    { say: "Hi, I'm the digital version of Abubakar. Type a question, or tap the microphone and talk to me.",
+      card: { type: "text", kicker: "Try asking", title: "Tell me about Abubakar", body: "Or: show me your work. Or: how can I contact you?" } }
+  ],
+  fallback: {
+    steps: [{ say: "I'm a simple assistant, so I may not know that one. Try: tell me about Abubakar, show me your work, or how can I contact you.",
+      card: { type: "text", kicker: "I can help with", title: "About, work, skills, contact", body: "Ask about any project by name, for example Pension360 or Attend360." } }]
+  },
   topics: [
-    { k: ["contact", "email", "phone", "reach", "hire", "call", "whatsapp"], a: "You can email me at abufocusdesign@gmail.com or call 0 8 0 6 1 6 3 7 7 0 2. I'm open to remote, hybrid or on-site roles." },
-    { k: ["who are", "about you", "yourself", "introduce"], a: "I'm Abubakar Mohammed Danladi, a product designer focused on UI and UX, based in Delta, Nigeria. I have four years of experience designing for government, education and SaaS." },
-    { k: ["your work", "projects", "case stud", "portfolio", "show me"], a: "My featured work is Pension360, SCORE360, Learn360, Attend360, the DESSAA permit platform, and Delta Tech Week. Open any card in the Work section to read the case study." },
-    { k: ["pension"], a: "Pension360 is a platform for the Delta State Bureau of State Pensions. It gives pensioners, serving officers and staff their own dashboards, so nobody has to travel just to ask where a file is. I led the design, with one junior designer." },
-    { k: ["score"], a: "SCORE360 is an exam practice app with a timed exam mode and a gamified practice mode, with a progress view that parents can check on the student's phone, plus a web admin dashboard." },
-    { k: ["learn"], a: "Learn360 is the platform behind DeltaLearn, Delta State's smart education system, with attendance, digital classroom, assessment and analytics. I designed the portals, dashboards and the website." },
-    { k: ["attend"], a: "Attend360 is a corporate attendance product that shows presence, lateness, absence, leave and overtime at a glance." },
-    { k: ["dessaa", "csamp", "permit", "signage"], a: "For Delta State's signage agency I designed the website and the CSAMP permit portal, so every sign and its owner is on one record, and owners can pay and renew in one place." },
-    { k: ["tech week", "dtw", "festival", "event"], a: "Delta Tech Week 2025 was the inaugural technology festival. I designed its website, registration process and mobile experience. The brand identity was by a separate brand designer." },
-    { k: ["experience", "years", "career", "background"], a: "I have designed interfaces for four years, across edtech, foodtech, SaaS, government, real estate and event tech. I started at Schoolville and grew into owning the design work." },
-    { k: ["skill", "tool", "figma", "stack"], a: "I work in Figma, Miro, Sketch and Adobe XD. My skills are wireframing, prototyping, design systems, user research and usability testing." },
-    { k: ["mentor", "teach", "student", "train"], a: "I teach and mentor. I have mentored over two hundred designers and trained students through live design projects." },
-    { k: ["location", "where", "live", "based", "nigeria"], a: "I'm based in Delta, Nigeria, and open to remote work." },
-    { k: ["education", "degree", "school", "university"], a: "I have a bachelor's degree in Counselling Psychology, which shapes how I think about users." }
+    { k: ["pension"], go: "#work", hl: "pension360",
+      steps: [{ say: "Pension360 is a platform for the Delta State Bureau of State Pensions. It gives pensioners, serving officers and staff their own dashboards, so nobody has to travel just to ask where a file is. I led the design, with one junior designer.", card: { type: "project", slug: "pension360" } }] },
+    { k: ["score"], go: "#work", hl: "score360",
+      steps: [{ say: "SCORE360 is an exam practice platform. The mobile app has a timed exam mode and a gamified practice mode, with a progress view that parents can check on the student's phone. There is also a web admin dashboard and billing.", card: { type: "project", slug: "score360" } }] },
+    { k: ["learn360", "learn 360", "deltalearn"], go: "#work", hl: "learn360",
+      steps: [{ say: "Learn360 is the platform behind DeltaLearn, Delta State's smart education system, with attendance, digital classroom, assessment and analytics. I designed the portals, the dashboards and the website.", card: { type: "project", slug: "learn360" } }] },
+    { k: ["attend"], go: "#work", hl: "attend360",
+      steps: [{ say: "Attend360 is a corporate attendance product that shows presence, lateness, absence, leave and overtime at a glance. It is in use with Delta State SUBEB, and I designed all seven dashboard areas.", card: { type: "project", slug: "attend360" } }] },
+    { k: ["dessaa", "csamp", "permit", "signage", "billboard"], go: "#work", hl: "dessaa-csamp",
+      steps: [{ say: "For Delta State's signage agency I designed the website and the CSAMP portal, so every sign and its owner is on one record. Field officers capture signs with photos and GPS, and owners can pay and renew in one place.", card: { type: "project", slug: "dessaa-csamp" } }] },
+    { k: ["tech week", "dtw", "festival"], go: "#work", hl: "delta-tech-week",
+      steps: [{ say: "Delta Tech Week 2025 was the inaugural technology festival of the Delta State Government. I designed its website, the registration process and the mobile experience. The brand identity was by a separate brand designer.", card: { type: "project", slug: "delta-tech-week" } }] },
+    { k: ["light mode", "dark mode", "theme", "too bright", "too dark"], theme: true,
+      steps: [{ say: "Done. I switched the theme for you.", card: { type: "text", kicker: "Theme", title: "Theme switched", body: "You can switch again with the sun and moon button in the sidebar." } }] },
+    { k: ["contact", "email", "phone", "reach", "hire", "call", "whatsapp"], go: "#contact",
+      steps: [{ say: "You can email me at abufocusdesign at gmail dot com, or call 0 8 0 6 1 6 3 7 7 0 2. I am open to remote, hybrid or on-site roles. If you are building a product that needs clarity, speed and real results, let's talk.",
+        card: { type: "text", kicker: "Contact", title: "Let's talk", body: "Open to remote, hybrid or on-site roles.", buttons: [{ label: "Email me", href: "mailto:abufocusdesign@gmail.com" }, { label: "Call", href: "tel:+2348061637702", ghost: true }] } }] },
+    { k: ["earlier", "other work", "more work", "older"], go: "#earlier",
+      steps: [{ say: "Here is my earlier work, including TechTaste, the Schoolville platform revamp, ICT-YEP, Oghara Polytechnic and more.", card: { type: "text", kicker: "Earlier work", title: "More projects", body: "I scrolled the page to the earlier work list.", buttons: [{ label: "Go to earlier work", href: "#earlier" }] } }] },
+    { k: ["skill", "tool", "figma", "stack", "good at"], go: "#about",
+      steps: [{ say: "I work in Figma, Miro, Sketch and Adobe XD. My skills are wireframing, prototyping, interaction design, design systems, user research, personas, journey mapping and usability testing.",
+        card: { type: "text", kicker: "Skills", title: "Design tools and methods", body: "Figma · Miro · Sketch · Adobe XD · Wireframing · Prototyping · Design systems · User research · Usability testing" } }] },
+    { k: ["mentor", "teach", "student", "train", "nysc"], go: "#about",
+      steps: [{ say: "I teach and mentor. I have mentored over two hundred designers, run live community sessions, and I speak at NYSC camps to sensitise young people.", card: { type: "text", kicker: "Giving back", title: "200+ designers mentored", body: "Live community sessions, live design projects, and talks at NYSC camps." } }] },
+    { k: ["location", "based", "where are you", "where do you live", "nigeria"],
+      steps: [{ say: "I'm based in Delta, Nigeria, and open to remote work.", card: { type: "text", kicker: "Location", title: "Delta, Nigeria", body: "Open to remote, hybrid or on-site roles." } }] },
+    { k: ["education", "degree", "university", "qualification"],
+      steps: [{ say: "I have a bachelor's degree in Counselling Psychology from Ibrahim Badamasi Babangida University, which shapes how I think about users.", card: { type: "text", kicker: "Education", title: "B.Sc. Counselling Psychology", body: "Ibrahim Badamasi Babangida University, 2011 to 2015." } }] },
+    { k: ["work", "project", "portfolio", "case stud", "show me", "see your", "built", "designed"], go: "#work",
+      steps: [{ say: "Here is my selected work. These are six products across government, education and SaaS. Tap any one to read its case study.", card: { type: "projects" } }] },
+    { k: ["abubakar", "yourself", "your story", "about you", "who are", "who is", "about him", "background", "career", "experience", "journey", "company", "companies", "story"], go: "#about",
+      steps: [
+        { say: "I'm Abubakar Mohammed Danladi, a product designer in Delta, Nigeria. For four years I've designed interfaces that balance usability, accessibility and visual appeal, and remove the frustrations users meet, even under tight deadlines.",
+          card: { type: "text", kicker: "Story · 1 of 4", title: "Who I am", body: "Product designer (UI/UX), Delta, Nigeria. Four years designing for government, education and SaaS." } },
+        { say: "I started as a UI/UX designer at Schoolville, an edtech and digital product consultancy. I ran user research and interviews, built wireframes and prototypes for web and mobile, and worked with product managers, developers, branding and support teams. When the lead designer moved on, I stepped up to lead the design work, representing users in product strategy and explaining the reasons behind each decision.",
+          card: { type: "text", kicker: "Story · 2 of 4", title: "How I started", body: "From junior designer at Schoolville to leading the design work, speaking for users in product decisions." } },
+        { say: "My ability to iterate fast and work independently took the number of projects I delivered to thirty one within a year, and saved my organisation the cost of hiring more designers. My work spans edtech, foodtech, SaaS, government, real estate and event tech, including Pension360 for the Delta State Bureau of State Pensions, and a youth programme portal for ICT-YEP, designed in one week.",
+          card: { type: "text", kicker: "Story · 3 of 4", title: "Results", body: "31 projects in a year. Government, education, SaaS, real estate, event tech.", buttons: [{ label: "See my work", href: "#work" }] } },
+        { say: "Outside the screen, I mentor and teach. I have mentored over two hundred designers, run live community sessions, and speak at NYSC camps. I believe good design can change lives, especially in Africa, where human centred, tech driven solutions are urgently needed.",
+          card: { type: "text", kicker: "Story · 4 of 4", title: "Why I design", body: "Clarity, humility and progress. Good design can change lives in Africa.", buttons: [{ label: "Contact me", href: "#contact" }, { label: "See my work", href: "#work", ghost: true }] } }
+      ] }
   ]
 };

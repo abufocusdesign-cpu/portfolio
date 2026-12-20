@@ -77,9 +77,9 @@ void main(){
  float rib2=smoothstep(.045,0.,abs(uv.y-y2))*.3*fbm(p*3.+t*.05);
  float md=distance(uv*vec2(r.x/r.y,1.),m*vec2(r.x/r.y,1.));
  float glow=smoothstep(.28,0.,md)*.18;
- float lum=clamp(rib*.9+core+rib2+glow,0.,1.);
+ float lum=clamp(rib*.9+core+rib2+glow,0.,1.)*mix(.5,1.,dark);
  vec3 bg=mix(vec3(.957,.961,.969),vec3(.051,.055,.071),dark);
- vec3 ink=mix(vec3(.16,.19,.28),vec3(.86,.88,.93),dark);
+ vec3 ink=mix(vec3(.50,.56,.72),vec3(.86,.88,.93),dark);
  vec3 col=mix(bg,ink,lum);
  vec2 sp=floor(gl_FragCoord.xy/3.);
  float s=step(.9965,h(sp))*(.5+.5*sin(t*1.5+h(sp)*40.));
@@ -103,13 +103,14 @@ void main(){
         rs(); addEventListener("resize", rs);
         cv.parentElement.addEventListener("pointermove", e => { const b = cv.getBoundingClientRect(); mx = (e.clientX - b.left) / b.width; my = 1 - (e.clientY - b.top) / b.height; });
         new IntersectionObserver(e => vis = e[0].isIntersecting).observe(cv);
-        const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        /* If the computer asks for reduced motion (Windows "animation effects" off), drift slowly instead of freezing. */
+        const slow = matchMedia("(prefers-reduced-motion: reduce)").matches ? .3 : 1;
         const t0 = performance.now();
         const frame = () => {
           if (vis) {
             dk += ((isDark() ? 1 : 0) - dk) * .08; // smooth theme fade
             gl.uniform2f(uR, cv.width, cv.height);
-            gl.uniform1f(uT, still ? 3 : (performance.now() - t0) / 1000);
+            gl.uniform1f(uT, 3 + (performance.now() - t0) / 1000 * slow);
             gl.uniform1f(uD, dk); gl.uniform2f(uM, mx, my);
             gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
           }
@@ -120,34 +121,117 @@ void main(){
     }
   }
 
-  /* ---------- talk to my clone (v1: scripted answers + browser voice, no keys) ---------- */
-  const face = document.getElementById("face"), panel = document.getElementById("panel");
-  if (face && panel) {
-    const C = window.CLONE, log = panel.querySelector(".log"), form = panel.querySelector("form"), inp = form.querySelector("input");
-    const synth = window.speechSynthesis; let voiceOn = true;
-    const add = (txt, who) => { const d = document.createElement("div"); d.className = "m " + who; d.textContent = txt; log.appendChild(d); log.scrollTop = log.scrollHeight; };
-    function speak(txt) {
-      if (!synth || !voiceOn) return;
-      synth.cancel(); const u = new SpeechSynthesisUtterance(txt.replace(/@/g, " at ").replace(/\./g, ". "));
-      u.rate = 1; u.onstart = () => face.classList.add("talk"); u.onend = u.onerror = () => face.classList.remove("talk");
-      synth.speak(u);
+  /* ---------- talk to my clone (v1: scripted answers, pop-up cards, browser voice in and out; no keys) ---------- */
+  const face = document.getElementById("face"), dock = document.getElementById("dock");
+  if (face && dock) {
+    const C = window.CLONE, P = window.PROJECTS;
+    const cards = document.getElementById("cards"), face2 = document.getElementById("face2");
+    const inp = document.getElementById("askIn"), form = document.getElementById("askForm");
+    const micB = document.getElementById("mic"), vt = document.getElementById("vtog");
+    const faces = [face, face2];
+    const synth = window.speechSynthesis;
+    let voiceOn = true, run = 0, rec = null, listening = false;
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const setState = (c, on) => faces.forEach(f => f.classList.toggle(c, on));
+
+    /* real photo, if you add assets/img/face.jpg */
+    const ph = new Image();
+    ph.onload = () => faces.forEach(f => { f.classList.add("photo"); f.style.backgroundImage = "url(" + ph.src + ")"; });
+    ph.src = "assets/img/face.jpg";
+
+    /* eyes and head follow the pointer */
+    addEventListener("pointermove", e => faces.forEach(f => {
+      const b = f.getBoundingClientRect(); if (!b.width) return;
+      const dx = (e.clientX - (b.left + b.width / 2)) / innerWidth, dy = (e.clientY - (b.top + b.height / 2)) / innerHeight;
+      f.style.setProperty("--ex", Math.max(-1, Math.min(1, dx * 8)) * 3 + "px");
+      f.style.setProperty("--ey", Math.max(-1, Math.min(1, dy * 8)) * 2 + "px");
+      f.style.setProperty("--rot", Math.max(-1, Math.min(1, dx * 4)) * 6 + "deg");
+    }), { passive: true });
+
+    /* pop-up cards */
+    function cardHTML(c) {
+      if (c.type === "project") {
+        const p = P.find(x => x.slug === c.slug);
+        return `<img src="${p.cover}" alt=""><div class="cb"><div class="mono k">${esc(p.sector)} · ${p.year}</div><h4>${esc(p.name)}</h4><p>${esc(p.headline)}</p><a class="btn" href="case.html?p=${p.slug}">Read case study →</a></div>`;
+      }
+      if (c.type === "projects") {
+        return `<div class="cb"><div class="mono k">Selected work</div><h4>Six case studies</h4><div class="plist">${P.map(p => `<a href="case.html?p=${p.slug}"><b>${esc(p.name)}</b><span>${esc(p.sector)}</span></a>`).join("")}</div></div>`;
+      }
+      return `<div class="cb"><div class="mono k">${esc(c.kicker || "")}</div><h4>${esc(c.title)}</h4>${c.body ? `<p>${esc(c.body)}</p>` : ""}${(c.buttons || []).map(b => `<a class="btn${b.ghost ? " ghost" : ""}" href="${esc(b.href)}">${esc(b.label)}</a>`).join(" ")}</div>`;
     }
-    function answer(q) {
+    function showCard(c, cls) {
+      const d = document.createElement("div"); d.className = "pop" + (cls ? " " + cls : "");
+      d.innerHTML = cls === "you" ? esc(c) : cardHTML(c) + `<button class="cx" aria-label="Dismiss">×</button>`;
+      cards.appendChild(d);
+      const pops = cards.querySelectorAll(".pop:not(.you)");
+      if (pops.length > 2) pops[0].remove(); /* keep the two newest pop-ups so the page stays visible */
+      requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add("in")));
+    }
+    cards.addEventListener("click", e => { if (e.target.closest(".cx")) e.target.closest(".pop").remove(); else if (e.target.closest("a[href^='#']")) { /* page scroll handled by browser */ } });
+
+    /* speaking, in short chunks (some browsers cut long speech) */
+    function speakText(text, done) {
+      if (!synth || !voiceOn) { setTimeout(done, Math.min(5000, 1000 + text.length * 16)); return; }
+      const parts = (text.replace(/@/g, " at ").match(/[^.!?]+[.!?]*/g) || [text]).map(s => s.trim()).filter(Boolean);
+      const id = run; let i = 0;
+      const next = () => {
+        if (id !== run) return;
+        if (i >= parts.length) { setState("talk", false); done(); return; }
+        const u = new SpeechSynthesisUtterance(parts[i++]);
+        u.onstart = () => setState("talk", true);
+        u.onend = next; u.onerror = () => { setState("talk", false); done(); };
+        synth.speak(u);
+      };
+      next();
+    }
+    function play(steps) {
+      const id = ++run; if (synth) synth.cancel(); setState("talk", false);
+      let i = 0;
+      const next = () => {
+        if (id !== run || i >= steps.length) { if (id === run) setState("talk", false); return; }
+        const s = steps[i++]; if (s.card) showCard(s.card);
+        speakText(s.say, () => setTimeout(() => { if (id === run) next(); }, 350));
+      };
+      next();
+    }
+
+    function ask(q) {
+      q = q.trim(); if (!q) return;
+      cards.innerHTML = ""; showCard(q, "you");
       const s = q.toLowerCase();
-      for (const t of C.topics) if (t.k.some(k => s.includes(k))) return t.a;
-      return C.fallback;
+      const t = C.topics.find(t => t.k.some(k => s.includes(k))) || C.fallback;
+      if (t.theme) setTheme(/light|bright/.test(s) ? "light" : /dark/.test(s) ? "dark" : (isDark() ? "light" : "dark"));
+      if (t.go) { const el = document.querySelector(t.go); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      if (t.hl) { const c = document.querySelector('.card[href$="p=' + t.hl + '"]'); if (c) { c.classList.add("hl"); setTimeout(() => c.classList.remove("hl"), 4500); } }
+      setTimeout(() => play(t.steps), 350);
     }
-    function ask(q) { if (!q.trim()) return; add(q, "you"); const a = answer(q); setTimeout(() => { add(a, "bot"); speak(a); }, 250); }
-    function open() { panel.classList.add("open"); if (!log.children.length) { add(C.intro, "bot"); speak(C.intro); } inp.focus(); }
-    function close() { panel.classList.remove("open"); if (synth) synth.cancel(); face.classList.remove("talk"); }
-    face.addEventListener("click", () => panel.classList.contains("open") ? close() : open());
-    panel.querySelector(".x").addEventListener("click", close);
-    panel.querySelector(".vtog").addEventListener("change", e => { voiceOn = e.target.checked; if (!voiceOn && synth) synth.cancel(); });
-    panel.querySelectorAll(".chips button").forEach(b => b.addEventListener("click", () => ask(b.textContent)));
+
+    /* open / close */
+    function openDock() { dock.classList.add("open"); if (!cards.children.length) play(C.intro); inp.focus({ preventScroll: true }); }
+    function closeDock() { dock.classList.remove("open"); run++; if (synth) synth.cancel(); setState("talk", false); setState("listen", false); if (rec && listening) rec.stop(); }
+    face.addEventListener("click", () => dock.classList.contains("open") ? closeDock() : openDock());
+    document.getElementById("dockX").addEventListener("click", closeDock);
+    vt.addEventListener("change", () => { voiceOn = vt.checked; if (!voiceOn && synth) { synth.cancel(); setState("talk", false); } });
+    dock.querySelectorAll(".chips button").forEach(b => b.addEventListener("click", () => ask(b.textContent)));
     form.addEventListener("submit", e => { e.preventDefault(); ask(inp.value); inp.value = ""; });
+
+    /* voice input (browser speech recognition: Chrome and Edge; needs https or localhost) */
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR || !window.isSecureContext) {
+      micB.disabled = true;
+      micB.title = !SR ? "Voice input works in Chrome or Edge" : "Voice input needs a secure (https) page";
+    } else {
+      rec = new SR(); rec.lang = "en-NG"; rec.interimResults = false; rec.maxAlternatives = 1;
+      rec.onstart = () => { listening = true; micB.classList.add("on"); setState("listen", true); };
+      rec.onend = () => { listening = false; micB.classList.remove("on"); setState("listen", false); };
+      rec.onresult = e => { const t = e.results[0][0].transcript; inp.value = ""; ask(t); };
+      rec.onerror = e => { if (e.error === "not-allowed" || e.error === "service-not-allowed") showCard({ type: "text", kicker: "Microphone", title: "Microphone is blocked", body: "Allow the microphone for this page in your browser's address bar, then tap the mic again." }); };
+      micB.addEventListener("click", () => { if (listening) { rec.stop(); return; } if (synth) synth.cancel(); run++; setState("talk", false); try { rec.start(); } catch (e) {} });
+    }
+
     addEventListener("keydown", e => {
       if (e.code === "Space" && !/INPUT|TEXTAREA|BUTTON|A/.test(document.activeElement.tagName) && scrollY < innerHeight * .8) { e.preventDefault(); face.click(); }
-      if (e.key === "Escape") close();
+      if (e.key === "Escape") closeDock();
     });
   }
 })();
