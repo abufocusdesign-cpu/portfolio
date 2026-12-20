@@ -203,6 +203,7 @@ window.PROJECTS = [
   },
   {
     slug: "delta-tech-week",
+    live: "https://deltatechweek.com/",
     name: "Delta Tech Week",
     year: "2025",
     sector: "Event tech",
