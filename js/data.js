@@ -133,7 +133,7 @@ window.PROJECTS = [
   },
   {
     slug: "attend360",
-    live: "https://attend360.deltalearn.ng/",
+    liveOffline: "https://attend360.deltalearn.ng/",
     name: "Attend360",
     year: "2026",
     sector: "SaaS",
@@ -143,7 +143,7 @@ window.PROJECTS = [
     tags: ["SaaS", "Dashboard", "Workforce"],
     facts: [
       ["Role", "UI/UX Designer"],
-      ["Product", "Corporate web dashboard, live and in use"],
+      ["Client", "Delta State SUBEB (ongoing)"],
       ["Methods", "Dashboard design, data visualisation"],
       ["Tools", "Figma"]
     ],
@@ -168,7 +168,7 @@ window.PROJECTS = [
   },
   {
     slug: "dessaa-csamp",
-    live: "https://csamp.dessaa.dl.gov.ng/",
+    liveOffline: "https://csamp.dessaa.dl.gov.ng/",
     name: "DESSAA and CSAMP",
     year: "2025",
     sector: "Government",
@@ -206,7 +206,7 @@ window.PROJECTS = [
   },
   {
     slug: "delta-tech-week",
-    live: "https://deltatechweek.com/",
+    liveOffline: "https://deltatechweek.com/",
     name: "Delta Tech Week",
     year: "2025",
     sector: "Event tech",
