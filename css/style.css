@@ -41,7 +41,7 @@ img{max-width:100%;display:block}
 /* main */
 main{margin-left:var(--side)}
 .topbar{position:absolute;top:0;left:var(--side);right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:20px 32px}
-.topbar>span{white-space:nowrap;display:flex;align-items:center}
+.topbar>span{white-space:nowrap;display:flex;align-items:center;font-size:clamp(12px,1.25vw,16px);font-weight:500;letter-spacing:.08em}
 .topbar a.u{border-bottom:1px solid currentColor;margin-right:18px;padding-bottom:2px}
 .hero{position:relative;height:100vh;min-height:620px;overflow:hidden}
 #liquid{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -272,3 +272,9 @@ footer{padding:32px;color:var(--muted);display:flex;justify-content:space-betwee
 .scene.is-phone .s4{width:16cqmin;height:16cqmin;left:2cqmin;bottom:24cqmin}
 .scene.is-phone .c2{width:10cqmin;height:22cqmin;left:6cqmin;bottom:-3cqmin;transform:rotate(-32deg)}
 @media (prefers-reduced-motion:reduce){.scene .dev{animation-duration:14s}}
+
+@media (max-width:980px){.topbar>span{font-size:13px}}
+
+.topbar>span{margin-right:clamp(12px,2vw,28px)}
+
+@media (max-width:1180px) and (min-width:981px){.topbar>span{font-size:11.5px;letter-spacing:.04em;margin-right:6px}.topbar a.u{margin-right:12px}.topbar{padding-left:24px;padding-right:24px}}
