@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abubakar Mohammed Danladi, Product Designer (UI/UX)</title>
+<meta name="description" content="Product designer (UI/UX) in Delta, Nigeria. Case studies in government, education and SaaS.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+<button class="menu" id="menu" aria-label="Open menu">☰</button>
+<aside class="side" id="side"></aside>
+<main>
+  <section class="hero" id="top">
+    <canvas id="liquid" aria-hidden="true"></canvas>
+    <div class="topbar">
+      <span class="mono">[ Product Designer ]</span>
+      <span><a class="u mono" href="#work">Work</a><a class="u mono" href="#about">About</a><a class="btn" href="#contact">Get in touch →</a></span>
+    </div>
+    <div class="inner">
+      <div>
+        <div class="lbl mono">Statement</div>
+        <p class="statement" id="statement"></p>
+      </div>
+      <div class="clone">
+        <b>Talk to my clone</b>
+        <p>A simple assistant, not me. It answers out loud.</p>
+        <button class="face" id="face" aria-label="Talk to my clone"><i></i><i></i><em></em></button>
+        <span class="mono" style="color:var(--muted);font-size:10px">[ Space ] or tap the face</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="work">
+    <div class="sec-h rv"><h2>Selected work</h2><p>Six products across government, education and SaaS. Open one for the full story.</p></div>
+    <div class="work" id="workList"></div>
+  </section>
+
+  <section class="blk" id="earlier">
+    <div class="sec-h rv"><h2>Earlier work</h2><p>More products and websites I have designed.</p></div>
+    <div class="list rv" id="earlierList"></div>
+  </section>
+
+  <section class="blk" id="about">
+    <div class="sec-h rv"><h2>About</h2></div>
+    <div class="about rv">
+      <div id="aboutText"></div>
+      <div class="skills"><dl id="skills"></dl></div>
+    </div>
+    <div class="nums rv">
+      <div><b>4</b><span>years designing interfaces</span></div>
+      <div><b>100+</b><span>students trained through live projects</span></div>
+      <div><b>6+</b><span>industries, from EdTech to Government</span></div>
+    </div>
+  </section>
+
+  <section class="cta" id="contact">
+    <h2 class="rv">Building a product that needs clarity, speed and real results? Let's talk.</h2>
+    <div class="row rv">
+      <a class="btn" id="mailBtn" href="#">Email me</a>
+      <a class="btn ghost" id="telBtn" href="#">Call</a>
+    </div>
+  </section>
+  <footer class="mono"><span id="copy"></span><span>Delta, Nigeria · Open to remote, hybrid or on-site roles</span></footer>
+</main>
+
+<div class="panel" id="panel" role="dialog" aria-label="Talk to my clone">
+  <header><b class="mono">Clone · v1</b><button class="x" aria-label="Close">×</button></header>
+  <div class="log" aria-live="polite"></div>
+  <div class="chips"><button>What do you do?</button><button>Show me your work</button><button>How can I contact you?</button><button>What are your skills?</button></div>
+  <label class="vo"><input type="checkbox" class="vtog" checked style="width:auto"> Voice on</label>
+  <form><input placeholder="Ask a question" aria-label="Your question"><button class="btn" type="submit">Ask</button></form>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+(function(){
+  const S=SITE;
+  document.getElementById("statement").textContent=S.statement;
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  document.getElementById("workList").innerHTML=PROJECTS.map((p,i)=>`
+    <a class="card rv" href="case.html?p=${p.slug}">
+      <div class="cover ${p.coverFit||""}"><img src="${p.cover}" alt="${esc(p.name)} screens" loading="${i<2?"eager":"lazy"}"></div>
+      <div class="meta">
+        <div><div class="yr mono"><span>${p.sector}</span><span>${p.year}</span></div>
+          <h3 style="margin-top:18px">${esc(p.name)}</h3>
+          <p class="sub">${esc(p.headline)}</p>
+          <div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div></div>
+        <span class="mono">Read case study →</span>
+      </div>
+    </a>`).join("");
+  document.getElementById("earlierList").innerHTML=EARLIER.map(e=>{
+    const inner=`<span class="n">${esc(e.name)}</span><span class="l">${esc(e.line)}</span><span class="y mono">${e.year}</span><span class="arrow">${e.url?"↗":""}</span>`;
+    return e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${inner}</a>`:`<div class="row">${inner}</div>`;
+  }).join("");
+  document.getElementById("aboutText").innerHTML=S.about.map(t=>`<p>${esc(t)}</p>`).join("")+`<p class="mono" style="color:var(--muted)">${esc(S.education)}</p>`;
+  document.getElementById("skills").innerHTML=S.skills.map(s=>`<div><dt class="mono">${esc(s[0])}</dt><dd>${esc(s[1])}</dd></div>`).join("");
+  document.getElementById("mailBtn").href="mailto:"+S.email; document.getElementById("mailBtn").textContent=S.email;
+  document.getElementById("telBtn").href="tel:"+S.phone; document.getElementById("telBtn").textContent=S.phoneShow;
+  document.getElementById("copy").textContent="© "+new Date().getFullYear()+" "+S.name;
+  window.observeReveal();
+})();
+</script>
+</body>
+</html>
