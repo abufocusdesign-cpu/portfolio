@@ -298,7 +298,7 @@ window.CLONE = {
     { k: ["tech week", "dtw", "festival"], go: "#work", hl: "delta-tech-week",
       steps: [{ say: "Delta Tech Week 2025 was the inaugural technology festival of the Delta State Government. I designed its website, the registration process and the mobile experience. The brand identity was by a separate brand designer.", card: { type: "project", slug: "delta-tech-week" } }] },
     { k: ["light mode", "dark mode", "theme", "too bright", "too dark"], theme: true,
-      steps: [{ say: "Done. I switched the theme for you.", card: { type: "text", kicker: "Theme", title: "Theme switched", body: "You can switch again with the sun and moon button in the sidebar." } }] },
+      steps: [{ say: "I switched the theme for you.", card: { type: "text", kicker: "Theme", title: "Theme switched", body: "You can switch again with the sun and moon button in the sidebar." } }] },
     { k: ["contact", "email", "phone", "reach", "hire", "call", "whatsapp"], go: "#contact",
       steps: [{ say: "You can email me at abufocusdesign at gmail dot com, or call 0 8 0 6 1 6 3 7 7 0 2. I am open to full-time remote work, contract and freelance projects. If you are building a product that needs clarity, speed and real results, let's talk.",
         card: { type: "text", kicker: "Contact", title: "Let's talk", body: "Open to full-time remote, contract and freelance work.", buttons: [{ label: "Email me", href: "mailto:abufocusdesign@gmail.com" }, { label: "Call", href: "tel:+2348061637702", ghost: true }] } }] },
