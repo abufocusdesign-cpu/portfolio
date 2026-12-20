@@ -150,9 +150,15 @@ void main(){
     let maleVoice = null, deepen = false;
     function pickVoice() {
       const vs = synth ? synth.getVoices() : []; if (!vs.length) return;
-      const en = vs.filter(v => /^en/i.test(v.lang));
-      for (const re of MALE) { const f = en.find(v => re.test(v.name) && !/female/i.test(v.name)); if (f) { maleVoice = f; deepen = false; return; } }
-      maleVoice = en.find(v => v.default) || en[0] || null; deepen = true; /* no male voice found: lower the pitch of what exists */
+      const en = vs.filter(v => /^en/i.test(v.lang) && !/female|zira|hazel|susan|aria|jenny|sonia|libby|emma|ana|michelle|catherine|heera|eva|elsa/i.test(v.name));
+      let best = null, bestScore = 1e9;
+      en.forEach(v => {
+        const i = MALE.findIndex(re => re.test(v.name)); if (i < 0) return;
+        const score = (/^en-NG/i.test(v.lang) ? 0 : 100) + (/natural|online/i.test(v.name) ? 0 : 50) + i; /* Nigerian first, then natural-sounding, then the list order */
+        if (score < bestScore) { bestScore = score; best = v; }
+      });
+      if (best) { maleVoice = best; deepen = false; return; }
+      maleVoice = vs.find(v => /^en/i.test(v.lang) && v.default) || vs.find(v => /^en/i.test(v.lang)) || null; deepen = true; /* no male voice found: lower the pitch of what exists */
     }
     if (synth) { pickVoice(); synth.addEventListener && synth.addEventListener("voiceschanged", pickVoice); }
     const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -193,10 +199,25 @@ void main(){
     }
     cards.addEventListener("click", e => { if (e.target.closest(".cx")) e.target.closest(".pop").remove(); else if (e.target.closest("a[href^='#']")) { /* page scroll handled by browser */ } });
 
+    /* how things are SAID: spell out numbers, initials and product names so the voice reads them clearly */
+    const ONES = ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+    const TENS = ["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+    function numWords(n) { n = +n; if (n < 20) return ONES[n]; if (n < 100) return TENS[Math.floor(n / 10)] + (n % 10 ? " " + ONES[n % 10] : "");
+      return ONES[Math.floor(n / 100)] + " hundred" + (n % 100 ? " " + numWords(n % 100) : ""); }
+    function sayable(t) {
+      return t.replace(/@/g, " at ")
+        .replace(/\bUI\s*\/\s*UX\b/gi, "U I, U X").replace(/\bUI\b/g, "U I").replace(/\bUX\b/g, "U X")
+        .replace(/\b(Pension|Score|SCORE|Learn|Attend)360\b/g, (a, w) => w[0] + w.slice(1).toLowerCase() + " three sixty")
+        .replace(/\bNYSC\b/g, "N Y S C").replace(/\bICT-YEP\b/g, "I C T Yep").replace(/\bSUBEB\b/g, "Soo beb")
+        .replace(/\bDESSAA\b/g, "Dessa").replace(/\bCSAMP\b/g, "See samp").replace(/\bUTME\b/g, "U T M E").replace(/\bWAEC\b/g, "Waec")
+        .replace(/\bSaaS\b/g, "sass").replace(/\bLMS\b/g, "L M S").replace(/\bPFAs?\b/g, "P F A").replace(/\bEdTech\b/gi, "ed tech").replace(/\bFoodTech\b/gi, "food tech")
+        .replace(/(\d+)\s*%/g, (a, n) => numWords(n) + " percent").replace(/\b(\d{1,3})\b/g, (a, n) => numWords(n));
+    }
+
     /* speaking, in short chunks (some browsers cut long speech) */
     function speakText(text, done) {
       if (!synth || !voiceOn) { setTimeout(done, Math.min(5000, 1000 + text.length * 16)); return; }
-      const parts = (text.replace(/@/g, " at ").match(/[^.!?]+[.!?]*/g) || [text]).map(s => s.trim()).filter(Boolean);
+      const parts = (sayable(text).match(/[^.!?]+[.!?]*/g) || [text]).map(s => s.trim()).filter(Boolean);
       const id = run; let i = 0;
       const next = () => {
         if (id !== run) return;
@@ -204,9 +225,10 @@ void main(){
         const u = new SpeechSynthesisUtterance(parts[i++]);
         if (!maleVoice) pickVoice();
         if (maleVoice) { u.voice = maleVoice; u.lang = maleVoice.lang; }
-        u.pitch = deepen ? .6 : .95; u.rate = .98;
+        u.pitch = deepen ? .6 : .95; u.rate = .94;
         u.onstart = () => setState("talk", true);
-        u.onend = next; u.onerror = () => { setState("talk", false); done(); };
+        u.onend = () => setTimeout(next, 120); /* a short breath between sentences */
+        u.onerror = () => { setState("talk", false); done(); };
         synth.speak(u);
       };
       next();
@@ -235,11 +257,45 @@ void main(){
       }
       return out.join(" ");
     }
-    function ask(q) {
-      q = fixName(q.trim()); if (!q) return;
+    /* when the words do not match exactly (mishearing, wrong word), pick the closest default question */
+    const SAMPLES = [
+      ["abubakar", ["tell me about abubakar", "who are you", "tell me your story", "tell me about yourself"]],
+      ["work", ["show me your work", "show me your projects", "what projects have you done"]],
+      ["best project", ["what is your best project", "which is your favourite project", "your proudest work"]],
+      ["process", ["what is your design process", "tell me about your design process", "how do you design", "how do you work"]],
+      ["available", ["are you available for work", "are you open to work", "do you do freelance", "can i hire you"]],
+      ["contact", ["how can i contact you", "what is your email", "what is your phone number"]],
+      ["skill", ["what are your skills", "what tools do you use", "what are you good at"]],
+      ["resume", ["can i see your resume", "download your resume", "send me your cv"]],
+      ["mentor", ["do you mentor or teach", "do you train designers"]],
+      ["education", ["what is your education", "where did you study"]],
+      ["location", ["where are you based", "where do you live"]]
+    ];
+    const STOP = new Set(["the", "a", "an", "is", "are", "do", "does", "you", "your", "me", "my", "i", "to", "of", "and", "can", "what", "how", "about", "please", "it", "for", "on", "in", "or", "have", "has", "that", "this", "which", "where", "tell", "show", "see", "give", "let", "want", "know", "like", "would", "could", "need"]);
+    const words = s => s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(w => w && !STOP.has(w));
+    const same = (a, b) => a === b || (a.length >= 4 && b.length >= 4 && lev(a, b) <= Math.floor(Math.max(a.length, b.length) / 4));
+    function closest(q, min) {
+      const qw = words(q); if (!qw.length) return null;
+      let best = null, bs = 0;
+      SAMPLES.forEach(([key, list]) => list.forEach(sm => {
+        const sw = words(sm); if (!sw.length) return;
+        const hit = qw.filter(w => sw.some(x => same(w, x))).length, hit2 = sw.filter(x => qw.some(w => same(w, x))).length;
+        const score = (hit + hit2) / (qw.length + sw.length);
+        if (score > bs) { bs = score; best = key; }
+      }));
+      return bs >= min ? C.topics.find(t => t.k[0] === best) : null;
+    }
+    function resolve(list) { /* list = what the microphone thought it heard, best guess first */
+      const qs = list.map(x => fixName(x.trim())).filter(Boolean);
+      for (const q of qs) { const t = closest(q, .7); if (t) return { q, t }; } /* a near-exact match to a default question wins first */
+      for (const q of qs) { const s = q.toLowerCase(), t = C.topics.find(t => t.k.some(k => s.includes(k))); if (t) return { q, t }; }
+      for (const q of qs) { const t = closest(q, .5); if (t) return { q, t }; }
+      return { q: qs[0] || "", t: C.fallback };
+    }
+    function ask(input) {
+      const r = resolve(Array.isArray(input) ? input : [input]); if (!r.q) return;
+      const q = r.q, t = r.t, s = q.toLowerCase();
       cards.innerHTML = ""; showCard(q, "you");
-      const s = q.toLowerCase();
-      const t = C.topics.find(t => t.k.some(k => s.includes(k))) || C.fallback;
       if (t.theme) setTheme(/light|bright/.test(s) ? "light" : /dark/.test(s) ? "dark" : (isDark() ? "light" : "dark"));
       if (t.go) { const el = document.querySelector(t.go); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
       if (t.hl) { const c = document.querySelector('.card[href$="p=' + t.hl + '"]'); if (c) { c.classList.add("hl"); setTimeout(() => c.classList.remove("hl"), 4500); } }
@@ -263,10 +319,10 @@ void main(){
       micB.classList.add("off");
       micB.addEventListener("click", () => showCard({ type: "text", kicker: "Microphone", title: "Voice input is not available here", body: why }));
     } else {
-      rec = new SR(); rec.lang = "en-NG"; rec.interimResults = false; rec.maxAlternatives = 1;
+      rec = new SR(); rec.lang = "en-NG"; rec.interimResults = false; rec.maxAlternatives = 5;
       rec.onstart = () => { listening = true; micB.classList.add("on"); setState("listen", true); };
       rec.onend = () => { listening = false; micB.classList.remove("on"); setState("listen", false); };
-      rec.onresult = e => { const t = e.results[0][0].transcript; inp.value = ""; ask(t); };
+      rec.onresult = e => { const alts = [...e.results[0]].map(a => a.transcript); inp.value = ""; ask(alts); };
       rec.onerror = e => { if (e.error === "not-allowed" || e.error === "service-not-allowed") showCard({ type: "text", kicker: "Microphone", title: "Microphone is blocked", body: "Allow the microphone for this page in your browser's address bar, then tap the mic again." }); };
       micB.addEventListener("click", () => { if (listening) { rec.stop(); return; } if (synth) synth.cancel(); run++; setState("talk", false); try { rec.start(); } catch (e) {} });
     }
