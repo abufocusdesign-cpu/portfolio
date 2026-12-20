@@ -148,23 +148,25 @@ void main(){
 
     /* choose the best man's voice this device has. Order of preference: a Nigerian voice, then another African English voice,
        then the most natural-sounding one (Edge "Natural/Online", Apple "Enhanced/Siri", Google online), then plain voices. */
-    const MALE = [/abeo/i, /chilemba/i, /elimu/i, /luke/i, /ryan/i, /guy/i, /christopher/i, /eric/i, /roger/i, /brian/i, /andrew/i, /davis/i, /prabhat/i, /aaron/i, /daniel/i, /arthur/i, /oliver/i, /alex/i, /mark/i, /david/i, /george/i, /james/i, /rishi/i, /fred/i];
-    const FEMALE = /female|\b(zira|hazel|susan|aria|jenny|sonia|libby|emma|ana|michelle|catherine|heera|eva|elsa|samantha|karen|moira|tessa|victoria|allison|ava|kate|serena|fiona|veena|nicky|joanna|salli|kendra|kimberly|ivy|leah|asilia|imani|natasha|clara|mia|molly)\b/i;
+    const MALE = ["abeo","chilemba","elimu","luke","ryan","guy","christopher","eric","roger","brian","andrew","davis","prabhat","aaron","daniel","arthur","oliver","alex","mark","david","george","james","rishi","eddy","reed","rocko","grandpa"].map(n => new RegExp("\\b" + n + "\\b", "i"));
+    const FEMALE = /female|\b(zira|hazel|susan|aria|jenny|sonia|libby|emma|ana|michelle|catherine|heera|eva|elsa|samantha|karen|moira|tessa|victoria|allison|ava|kate|serena|fiona|veena|nicky|joanna|salli|kendra|kimberly|ivy|leah|asilia|imani|natasha|clara|mia|molly|flo|sandy|shelley|nora|martha|kathy|princess|agnes|vicki)\b/i;
+    /* Apple joke/novelty voices (laughing, singing, robots, whispers): never use these. Whole words only, so "Hysterical" is not mistaken for "Eric". */
+    const NOVELTY = /\b(hysterical|jester|bubbles|bells|boing|bahh|cellos|deranged|good news|bad news|organ|pipe organ|superstar|trinoids|whisper|wobble|zarvox|albert|fred|junior|ralph|bruce)\b|novelty/i;
     function chooseVoice(vs) {
       let best = null, bestScore = 1e9;
-      vs.filter(v => /^en/i.test(v.lang || "")).forEach(v => {
+      const en = vs.filter(v => /^en/i.test(v.lang || "") && !NOVELTY.test((v.name || "") + " " + (v.voiceURI || "")));
+      en.forEach(v => {
         const id = (v.name || "") + " " + (v.voiceURI || "");
         if (FEMALE.test(id)) return;
         let i = MALE.findIndex(re => re.test(id));
         if (i < 0) { if (/(^|[^a-z])male([^a-z]|$)/i.test(id)) i = MALE.length; else return; } /* some Android voices only say "male" in their id */
         const accent = /^en[-_]NG/i.test(v.lang) ? 0 : /^en[-_](KE|TZ|ZA)/i.test(v.lang) ? 20 : 100;
-        const quality = (/natural|online/i.test(id) ? 0 : /enhanced|premium|siri|neural/i.test(id) ? 30 : 60) + (/compact|novelty/i.test(id) ? 40 : 0);
+        const quality = (/natural|online/i.test(id) ? 0 : /enhanced|premium|siri|neural/i.test(id) ? 30 : 60) + (/compact/i.test(id) ? 40 : 0);
         const score = accent + quality + i;
         if (score < bestScore) { bestScore = score; best = v; }
       });
       if (best) return { voice: best, deepen: false };
-      const en = vs.filter(v => /^en/i.test(v.lang || ""));
-      return { voice: en.find(v => v.default) || en[0] || null, deepen: true }; /* no male voice found: lower the pitch of what exists */
+      return { voice: en.find(v => v.default) || en[0] || null, deepen: true }; /* no male voice found: lower the pitch of a normal voice */
     }
     let maleVoice = null, deepen = false;
     function pickVoice() {
