@@ -224,6 +224,7 @@ void main(){
     function speakText(text, done) {
       if (voiceOn && REC[text]) {
         const id = run, a = new Audio("assets/audio/" + REC[text]); curAudio = a;
+        a.playbackRate = .9; a.preservesPitch = true; a.webkitPreservesPitch = true; a.volume = 1; /* a little slower, same pitch */
         a.onplay = () => setState("talk", true);
         a.onended = () => { curAudio = null; setState("talk", false); if (id === run) done(); };
         a.onerror = () => { curAudio = null; setState("talk", false); delete REC[text]; if (id === run) speakText(text, done); }; /* no file: use the browser voice */
