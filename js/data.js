@@ -243,6 +243,10 @@ window.PROJECTS = [
 
 /* Earlier work: name, one line, year, url (null = no live site yet; fill in and it becomes a link) */
 window.EARLIER = [
+  { name: "Schoolville BootCamp", line: "Website for an accelerated tech training programme: programmes, curriculum, application and payment flow.", year: "2026", url: null },
+  { name: "Schoolville TechFest", line: "Event website for the annual innovation and technology festival, with registration and sponsor pages.", year: "2026", url: null },
+  { name: "Schoolville TechTalk", line: "Website for a monthly technology dialogue: registration, speakers, past editions, speaker and sponsor sign-up.", year: "2026", url: null },
+  { name: "Schoolville Podcast", line: "Podcast website with episodes, topics, featured guests and a guest application.", year: "2026", url: null },
   { name: "Smart Signage Limited", line: "Official company website.", year: "2025", url: null },
   { name: "Delta Tech Experience (DTX 2025)", line: "Event design for the technology experience.", year: "2025", url: null },
   { name: "TechTaste Limited", line: "Health-focused food brand website with ordering, delivery and reservations.", year: "2025", url: null },
