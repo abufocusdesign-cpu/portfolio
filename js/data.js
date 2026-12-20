@@ -189,15 +189,18 @@ window.PROJECTS = [
     },
     did: {
       h: "I designed the agency website, the CSAMP permit portal screens, and the rules, categories and fees that explain them",
-      p: ["I designed the portal screens where businesses register, apply, pay and renew, and the website that explains the rules, the permit categories and the fees in plain language.",
+      p: ["I designed the CSAMP portal screens, including the field operations tool that officers use to record every sign on the ground and the admin screens that review those records, and the website that explains the rules, the permit categories and the fees in plain language.",
           "The website has 13 pages: landing, about, mandate, laws and guidelines, leadership, services, permit categories, gallery, news, events, FAQs, contact and a page to report illegal signage. Every page leads back to one action: start or renew a permit."]
     },
-    stats: [["13", "Website pages designed"], ["4", "Permit categories explained"], ["5", "Steps from registration to issuance"]],
+    stats: [["13", "Website pages designed"], ["3", "Portal areas: field tool, enumerator admin, permit steps"], ["5", "Steps from registration to issuance"]],
     chapters: [
       { h: "The landing page puts the main job first", p: ["A visitor sees who the agency is and can go straight to the portal login."], img: "assets/img/dessaa-landing.png", mode: "tall", cap: "Landing page (scroll inside the frame)" },
       { h: "Permit categories turn legal terms into plain choices", p: ["First-party signage, third-party advertising, mobile branding and temporary ads each get a card with what it covers."], img: "assets/img/dessaa-permits.png", mode: "tall", cap: "Permit categories and the 5-step process" },
       { h: "Five steps show the whole process before anyone starts", p: ["Registration, submission, inspection, assessment and issuance are shown as a simple line, so applicants know what is coming. Renewal alerts and express payment answer the next question: what about next year?"], img: "assets/img/dessaa-services.png", mode: "tall", cap: "Services" },
-      { h: "Reporting illegal signage is easy for citizens", p: ["A dedicated page lets any resident report a problem, which supports the agency's enforcement work."], img: "assets/img/dessaa-report.png", mode: "tall", cap: "Report illegal signage" }
+      { h: "Reporting illegal signage is easy for citizens", p: ["A dedicated page lets any resident report a problem, which supports the agency's enforcement work."], img: "assets/img/dessaa-report.png", mode: "tall", cap: "Report illegal signage" },
+      { h: "Field officers record every sign on the ground, even on a weak connection", p: ["The field operations tool gives each officer a day plan: tasks with priority and distance, a quick New Capture button, and counts of what they have captured, tagged and verified. Records can be saved and synced later, so work is not lost when the signal drops."], img: "assets/img/csamp-field-ops.png", mode: "desk", cap: "Field operations dashboard (sample data)" },
+      { h: "Capturing a sign takes three short steps", p: ["The officer picks a zone, and the GPS location is captured automatically. They record the type of sign, its size, height, lighting, permit status and condition, and the owner's details if known. Each step is short enough to complete standing next to the billboard, on a phone or a tablet."], img: "assets/img/csamp-field-2.png", mode: "desk", cap: "New capture, step 1 (location)", img2: "assets/img/csamp-mobile.png", cap2: "New capture on a phone", mode2: "phone" },
+      { h: "An enumerator admin keeps the record complete", p: ["Every captured sign becomes a record with its own ID. Incomplete records, for example a missing owner email or size, are flagged for follow-up, and practitioner accounts are created from the same place. This is how the state ends up with one reliable list of every sign and its owner."], img: "assets/img/csamp-admin.png", mode: "desk", cap: "Enumeration overview (sample data)" }
     ],
     why: "Public money and public space should be managed openly. A clear record of every sign, and an easy way to pay and renew, helps both the government and the people who do business honestly."
   },
