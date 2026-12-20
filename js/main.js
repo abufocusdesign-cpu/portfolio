@@ -152,7 +152,16 @@ void main(){
     const FEMALE = /female|\b(zira|hazel|susan|aria|jenny|sonia|libby|emma|ana|michelle|catherine|heera|eva|elsa|samantha|karen|moira|tessa|victoria|allison|ava|kate|serena|fiona|veena|nicky|joanna|salli|kendra|kimberly|ivy|leah|asilia|imani|natasha|clara|mia|molly|flo|sandy|shelley|nora|martha|kathy|princess|agnes|vicki)\b/i;
     /* Apple joke/novelty voices (laughing, singing, robots, whispers): never use these. Whole words only, so "Hysterical" is not mistaken for "Eric". */
     const NOVELTY = /\b(hysterical|jester|bubbles|bells|boing|bahh|cellos|deranged|good news|bad news|organ|pipe organ|superstar|trinoids|whisper|wobble|zarvox|albert|fred|junior|ralph|bruce)\b|novelty/i;
+    /* phones: the first, simple version (first matching man's name in a fixed order), only with joke voices blocked */
+    const IS_PHONE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (matchMedia("(pointer: coarse)").matches && innerWidth < 900);
+    const MALE_FIRST = ["abeo","ryan","guy","christopher","eric","roger","brian","andrew","davis","prabhat","mark","david","george","james","daniel","alex","aaron","fred","male"].map(n => new RegExp("\\b" + n + "\\b", "i"));
+    function chooseVoicePhone(vs) {
+      const en = vs.filter(v => /^en/i.test(v.lang || "") && !NOVELTY.test((v.name || "") + " " + (v.voiceURI || "")) && !/(^|[^a-z])fred([^a-z]|$)/i.test(v.name || ""));
+      for (const re of MALE_FIRST) { const f = en.find(v => re.test(v.name || "") && !/female/i.test(v.name || "")); if (f) return { voice: f, deepen: false }; }
+      return { voice: en.find(v => v.default) || en[0] || null, deepen: true };
+    }
     function chooseVoice(vs) {
+      if (IS_PHONE) return chooseVoicePhone(vs);
       let best = null, bestScore = 1e9;
       const en = vs.filter(v => /^en/i.test(v.lang || "") && !NOVELTY.test((v.name || "") + " " + (v.voiceURI || "")));
       en.forEach(v => {
@@ -254,7 +263,7 @@ void main(){
         const u = new SpeechSynthesisUtterance(parts[i++]);
         if (!maleVoice) pickVoice();
         if (maleVoice) { u.voice = maleVoice; u.lang = maleVoice.lang; }
-        u.pitch = deepen ? .6 : .95; u.rate = .94;
+        u.pitch = deepen ? .6 : .95; u.rate = IS_PHONE ? .98 : .94;
         u.onstart = () => setState("talk", true);
         u.onend = () => setTimeout(next, 120); /* a short breath between sentences */
         u.onerror = () => { setState("talk", false); done(); };
