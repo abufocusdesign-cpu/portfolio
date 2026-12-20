@@ -255,10 +255,10 @@ footer{padding:32px;color:var(--muted);display:flex;justify-content:space-betwee
 .scene .base{display:block;height:1.8cqmin;margin:-.1cqmin -7% 0;border-radius:0 0 2.6cqmin 2.6cqmin;background:linear-gradient(#32343b,#121318);box-shadow:0 2cqmin 4cqmin -1cqmin rgba(8,16,40,.5)}
 .scene.is-laptop .s1{width:46cqmin;height:46cqmin;left:-15cqmin;top:20cqmin}
 .scene.is-laptop .s2{width:40cqmin;height:40cqmin;right:-13cqmin;bottom:2cqmin}
-.scene.is-laptop .c1{width:11cqmin;height:20cqmin;left:36cqmin;top:7cqmin;transform:rotate(-38deg)}
-.scene.is-laptop .s3{width:24cqmin;height:24cqmin;right:5cqmin;top:7cqmin}
-.scene.is-laptop .s4{width:17cqmin;height:17cqmin;left:7cqmin;bottom:15cqmin}
-.scene.is-laptop .c2{width:11cqmin;height:22cqmin;left:44cqmin;bottom:8cqmin;transform:rotate(18deg)}
+.scene.is-laptop .c1{width:11cqmin;height:20cqmin;left:34cqmin;top:-2cqmin;transform:rotate(-38deg)}
+.scene.is-laptop .s3{width:22cqmin;height:22cqmin;right:-3cqmin;top:-3cqmin}
+.scene.is-laptop .s4{width:16cqmin;height:16cqmin;left:-2cqmin;bottom:7cqmin}
+.scene.is-laptop .c2{width:10cqmin;height:19cqmin;left:56cqmin;bottom:-4cqmin;transform:rotate(18deg)}
 
 /* phone scene (like a tilted phone with a big sphere behind and small ones around its corners) */
 .scene .phone{height:82cqh;aspect-ratio:9/19;background:#f3f4f8;border-radius:6.4cqh;padding:1.5cqh;box-shadow:0 5cqh 9cqh -3cqh rgba(8,16,40,.5),inset 0 0 0 .3cqh #dfe2ea;transform:translate(-50%,-50%) rotateZ(9deg) rotateY(-17deg) rotateX(4deg)}
@@ -267,8 +267,8 @@ footer{padding:32px;color:var(--muted);display:flex;justify-content:space-betwee
 .scene .notch{position:absolute;left:50%;top:2.1cqh;width:30%;height:2.4cqh;transform:translateX(-50%);background:#0e0f13;border-radius:2cqh}
 .scene.is-phone .s1{width:62cqmin;height:62cqmin;left:-12cqmin;top:-8cqmin}
 .scene.is-phone .s2{width:42cqmin;height:42cqmin;right:-6cqmin;bottom:6cqmin}
-.scene.is-phone .c1{width:11cqmin;height:25cqmin;right:3cqmin;top:34cqmin;transform:rotate(-40deg)}
-.scene.is-phone .s3{width:17cqmin;height:17cqmin;right:9cqmin;top:6cqmin}
-.scene.is-phone .s4{width:17cqmin;height:17cqmin;left:7cqmin;bottom:26cqmin}
-.scene.is-phone .c2{width:11cqmin;height:24cqmin;left:12cqmin;bottom:-2cqmin;transform:rotate(-32deg)}
+.scene.is-phone .c1{width:10cqmin;height:23cqmin;right:0cqmin;top:36cqmin;transform:rotate(-40deg)}
+.scene.is-phone .s3{width:16cqmin;height:16cqmin;right:2cqmin;top:2cqmin}
+.scene.is-phone .s4{width:16cqmin;height:16cqmin;left:2cqmin;bottom:24cqmin}
+.scene.is-phone .c2{width:10cqmin;height:22cqmin;left:6cqmin;bottom:-3cqmin;transform:rotate(-32deg)}
 @media (prefers-reduced-motion:reduce){.scene .dev{animation-duration:14s}}
