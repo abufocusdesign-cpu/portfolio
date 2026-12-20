@@ -225,7 +225,8 @@ footer{padding:32px;color:var(--muted);display:flex;justify-content:space-betwee
 [data-theme="light"] .sec-h p,[data-theme="light"] .card .sub,[data-theme="light"] .case .lead{color:#363c4a}
 [data-theme="light"] .clone p{color:#363c4a}
 
-/* your photo: a hologram-style face that emerges from the dark (image is pre-processed: head only, rim-lit, on black) */
-.face.photo{background-color:#05060a;background-size:112%;background-position:calc(50% + var(--ex,0px)*1.4) calc(44% + var(--ey,0px)*1.4);filter:none;animation:breathe 4.5s ease-in-out infinite,holo 3.2s steps(1,end) infinite;box-shadow:inset 0 0 22px rgba(150,190,255,.25);border-color:rgba(190,215,255,.3);transition:background-position .15s}
-.face.photo.talk{animation:pulse .55s ease-in-out infinite alternate,holo 1.2s steps(1,end) infinite}
-@keyframes holo{0%{filter:brightness(1)}45%{filter:brightness(1.12) contrast(1.05)}48%{filter:brightness(.88)}52%{filter:brightness(1.18)}60%{filter:brightness(1)}100%{filter:brightness(1)}}
+/* your photo: a ghostly face (head only, outline-lit, on black); drifts and fades like an apparition */
+.face.photo{background-color:#04050a;background-size:112%;background-position:calc(50% + var(--ex,0px)*1.4) calc(44% + var(--ey,0px)*1.4);filter:none;animation:ghost 6s ease-in-out infinite,holo 3.4s steps(1,end) infinite;box-shadow:inset 0 0 30px rgba(150,190,255,.3),0 0 30px rgba(143,180,255,.25);border-color:rgba(190,215,255,.22);transition:background-position .15s}
+.face.photo.talk{animation:pulse .6s ease-in-out infinite alternate,holo 1.1s steps(1,end) infinite}
+@keyframes ghost{0%,100%{transform:translateY(0) scale(1);opacity:.82}50%{transform:translateY(-6px) scale(1.035);opacity:1}}
+@keyframes holo{0%{filter:brightness(1)}40%{filter:brightness(1.18) blur(.3px)}43%{filter:brightness(.7)}47%{filter:brightness(1.25)}56%{filter:brightness(1)}100%{filter:brightness(1)}}

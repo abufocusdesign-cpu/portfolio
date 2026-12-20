@@ -68,16 +68,17 @@ float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.;a*=.5;}re
 void main(){
  vec2 uv=gl_FragCoord.xy/r;vec2 p=uv;p.x*=r.x/r.y;
  vec2 q=vec2(fbm(p*1.4+t*.05),fbm(p*1.4+vec2(5.2,1.3)-t*.04));
- float base=r.x<r.y?.76:.40;
- float y=base+.13*sin(p.x*2.1+t*.3+q.x*3.)+.10*(q.y-.5);
+ float base=r.x<r.y?.78:.66;
+ float y=base+.07*sin(p.x*2.1+t*.3+q.x*3.)+.05*(q.y-.5);
  float d=abs(uv.y-y);
  float rib=smoothstep(.075,0.,d)*(.5+.5*fbm(p*4.+q*2.+t*.1));
  float core=smoothstep(.018,0.,d)*.6;
- float y2=(r.x<r.y?.90:.80)+.07*sin(p.x*1.5-t*.25+q.y*2.5);
+ float y2=(r.x<r.y?.92:.86)+.04*sin(p.x*1.5-t*.25+q.y*2.5);
  float rib2=smoothstep(.045,0.,abs(uv.y-y2))*.3*fbm(p*3.+t*.05);
  float md=distance(uv*vec2(r.x/r.y,1.),m*vec2(r.x/r.y,1.));
  float glow=smoothstep(.28,0.,md)*.18;
- float lum=clamp(rib*.9+core+rib2+glow,0.,1.)*mix(.5,1.,dark);
+ float keep=smoothstep(.42,.58,uv.y); /* never draw over the text zone */
+ float lum=clamp(rib*.9+core+rib2+glow*keep,0.,1.)*keep*mix(.5,1.,dark);
  vec3 bg=mix(vec3(.957,.961,.969),vec3(.051,.055,.071),dark);
  vec3 ink=mix(vec3(.50,.56,.72),vec3(.86,.88,.93),dark);
  vec3 col=mix(bg,ink,lum);
