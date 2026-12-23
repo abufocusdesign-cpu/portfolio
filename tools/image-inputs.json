@@ -1,0 +1,115 @@
+{
+ "covers": {
+  "assets/img/attend-org.png": "laptop",
+  "assets/img/dessaa-permits.png": "laptop",
+  "assets/img/dtw-hero.png": "laptop",
+  "assets/img/learn-dashboard.png": "laptop",
+  "assets/img/pension-intake.png": "laptop",
+  "assets/img/score-exam.png": "phone"
+ },
+ "files": {
+  "assets/img/attend-attendance.png": "76ed671769b9a2765246787e21a412e52e6f260292ddc779bfca7dde742b2800",
+  "assets/img/attend-org.png": "2d79cb07d14c5c70b9f95548fabc680e6ad3cec16c25b18084cc6474e176bf5d",
+  "assets/img/attend-reports.png": "6165d22d16a377a23dcd8a49e7f4666a3d3a8704d93eb2e1f41cacbb8b847018",
+  "assets/img/attend-sites.png": "d471dd35e323ed2eb5a279738df1fda76848b9799a41077c7cde83556e961ce3",
+  "assets/img/attend-workforce.png": "e314f4fe9d45a0e9d4634627d6e1cf755fe740c633c74f24572a4e9d52ea050e",
+  "assets/img/csamp-admin.png": "303ffd72e96874e1146a82d5a46363101effdc2da2c921187cff272c0787a360",
+  "assets/img/csamp-field-2.png": "3ea068cf1986ee46bde6783f1f17a50d9dd77ff920fc92eb17ca0a8ac4378ab1",
+  "assets/img/csamp-field-ops.png": "6304d8fe973afecdc9e61209043949d4724d407188a52616f352acf7a9d7cba7",
+  "assets/img/csamp-mobile.png": "05b48d7da14e06c26cc0dcfe33ca5357ee5064c24d9d16147498bb280453b60d",
+  "assets/img/dessaa-landing.png": "5fd87ecf661b8ec50d4847a1516a8e056dd089e8cee4b8b3588905705721264b",
+  "assets/img/dessaa-permits.png": "4f001eed68b6175eb83355a82ea1245f26eaa00636a22206348662182dd005d3",
+  "assets/img/dessaa-report.png": "241b13148e17faa7fca6473d28aa301cd51e4c800c5794e1369b33a580fc10b8",
+  "assets/img/dessaa-services.png": "17b29d39701d5c9cea8b24c7af7c4369637996777b5fe3c7725524186d7916cd",
+  "assets/img/dtw-brand.png": "bd0d37954cfce68eee49bf19299b3eb34f7f05f2c8358dc01f3d0016d7bee886",
+  "assets/img/dtw-hero.png": "6a2d037ebcb8c58e5c8e1fa776dd385cf6a16423badab056bfd5db86bda7e927",
+  "assets/img/dtw-landing.png": "4a964fd889c3f792e777fb2cc99d3828a0c57cda7fdbfb5271e3e4819082d0d0",
+  "assets/img/dtw-mobile.png": "5a2f82e1371a4f028ba648a8df4ce90b591b79b7bd2ef1d3cf16cef2528cc17d",
+  "assets/img/dtw-register.png": "24a8aaf98f8eec28547637bbedf1151c5749aea107c8e8d8040b934d427c74fa",
+  "assets/img/face.jpg": "dc9438941b0227ee83d7be301cf8c5eb010127b2e41df55e2512be0cd140e029",
+  "assets/img/learn-dashboard.png": "d04d670d3d0fb981a8e179625addc43d2300bf2211d182e9b90907bae7c6c63a",
+  "assets/img/learn-home.png": "8aa55694af6b33ff55f2e8091e2c495241fb9426ddff169f665c45b94457a2d1",
+  "assets/img/learn-schools.png": "5f1b4883d1b6a1e6f9d2fb857814bb2de75445e3d07599e4d87fff74a25e027a",
+  "assets/img/pension-audit.png": "b59c949ef66a507187b698b92990a83f2cb7ffec3d1755c094501703d9096276",
+  "assets/img/pension-batch.png": "6780a16303d4807eb1ccee129aae81dc038cae4f0cfe63733b3427bfba4db8e5",
+  "assets/img/pension-custody.png": "55f4608fe6c7d4e384f4efb71ad74136cce95feee4d7f1c59a9bde3efbb8a7f4",
+  "assets/img/pension-identity.png": "a0c79890d3ecde10d43887733d2df6968d0e26db2b063fe5d9b0e85ddff6cbcb",
+  "assets/img/pension-intake.png": "45ab469bfdecc89b84f6d91ff7cda9326129790e939cf9e3660d37c736025219",
+  "assets/img/pension-signin.png": "f044535c4f833abd731db85405df7c8fd71dfb8db6c781d9a8a52c5abe45ea64",
+  "assets/img/score-exam.png": "b5b035bacd34c8255a57762c6febaeeb716a30c516b36697cf6507e218ead153",
+  "assets/img/score-mobile-invoices.png": "59fd9fea00456929b6a381c6050a5a1072396fc58c118dd08c9c4e256b45bee2",
+  "assets/img/score-onboarding.png": "4f1f48623581a1ea4177727d10abd3f59c3dbed2ce541133880f96869f60d236",
+  "assets/img/score-profile.png": "287b77eb48d4ec9f260cc1819d5c324abf00ae5c200c3321f87a0020d6fcaf3f",
+  "assets/img/score-web-invoices.png": "eb9fd962bfc0b52deaf06edb516569c2f6d26a79116fe39264d57dcc061efbc6"
+ },
+ "og": {
+  "attend360": {
+   "brand": "Abubakar Mohammed Danladi · Case study",
+   "device": "laptop",
+   "img": "assets/img/attend-org.png",
+   "kicker": "SaaS · 2026",
+   "slug": "attend360",
+   "sub": "A live picture of who is at work, and where",
+   "title": "Attend360",
+   "url": "abufocusdesign-cpu.github.io/portfolio/work/attend360/"
+  },
+  "delta-tech-week": {
+   "brand": "Abubakar Mohammed Danladi · Case study",
+   "device": "laptop",
+   "img": "assets/img/dtw-hero.png",
+   "kicker": "Event tech · 2025",
+   "slug": "delta-tech-week",
+   "sub": "A festival site that makes a first-ever event feel established",
+   "title": "Delta Tech Week",
+   "url": "abufocusdesign-cpu.github.io/portfolio/work/delta-tech-week/"
+  },
+  "dessaa-csamp": {
+   "brand": "Abubakar Mohammed Danladi · Case study",
+   "device": "laptop",
+   "img": "assets/img/dessaa-permits.png",
+   "kicker": "Government · 2025",
+   "slug": "dessaa-csamp",
+   "sub": "Putting every sign and billboard in Delta State on one official record",
+   "title": "DESSAA and CSAMP",
+   "url": "abufocusdesign-cpu.github.io/portfolio/work/dessaa-csamp/"
+  },
+  "home": {
+   "brand": "Portfolio",
+   "face": "assets/img/face.jpg",
+   "slug": "home",
+   "sub": "Product Designer (UI/UX). Interfaces for government, education and SaaS. Delta, Nigeria.",
+   "title": "Abubakar Mohammed Danladi",
+   "url": "abufocusdesign-cpu.github.io/portfolio/"
+  },
+  "learn360": {
+   "brand": "Abubakar Mohammed Danladi · Case study",
+   "device": "laptop",
+   "img": "assets/img/learn-dashboard.png",
+   "kicker": "EdTech · 2025",
+   "slug": "learn360",
+   "sub": "One smart education platform for a whole state's schools",
+   "title": "Learn360",
+   "url": "abufocusdesign-cpu.github.io/portfolio/work/learn360/"
+  },
+  "pension360": {
+   "brand": "Abubakar Mohammed Danladi · Case study",
+   "device": "laptop",
+   "img": "assets/img/pension-intake.png",
+   "kicker": "Government · 2026",
+   "slug": "pension360",
+   "sub": "One traceable path for every pension file",
+   "title": "Pension360",
+   "url": "abufocusdesign-cpu.github.io/portfolio/work/pension360/"
+  },
+  "score360": {
+   "brand": "Abubakar Mohammed Danladi · Case study",
+   "device": "phone",
+   "img": "assets/img/score-exam.png",
+   "kicker": "EdTech · 2026",
+   "slug": "score360",
+   "sub": "A practice arena that makes exam prep feel like progress",
+   "title": "SCORE360",
+   "url": "abufocusdesign-cpu.github.io/portfolio/work/score360/"
+  }
+ }
+}

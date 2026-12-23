@@ -1,0 +1,10 @@
+# Same line endings on every computer, so builds on Windows, Mac and GitHub agree
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.woff2 binary
+*.ttf binary
+*.mp3 binary
+*.pdf binary

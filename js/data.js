@@ -1,4 +1,7 @@
 /* Content for the portfolio. Edit text here; no code changes needed.
+   After editing, either push to GitHub (it rebuilds and publishes the site for you), or preview first on your computer:
+   node tools/build.mjs   (text edits need only Node; new or replaced pictures also need Python with Pillow).
+   Screenshots: put the PNG or JPG in assets/img and name it here; the build makes the smaller WebP versions.
    Only facts visible in the Figma files or in the owner's resume/profile are used.
    Anything marked DRAFT must be confirmed by the owner before going public. */
 

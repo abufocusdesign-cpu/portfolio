@@ -1,5 +1,5 @@
 (function () {
-  const S = window.SITE, root = document.documentElement;
+  const S = window.SITE || {}, root = document.documentElement;
 
   /* ---------- theme (dark default, remembers choice) ---------- */
   let saved = null;
@@ -14,39 +14,42 @@
     if (b) { b.textContent = t === "dark" ? "☀" : "☾"; b.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode"); }
   }
 
-  /* ---------- sidebar ---------- */
-  const home = document.body.dataset.page === "home";
-  const base = home ? "" : "index.html";
+  /* ---------- sidebar (written into every page by tools/build.mjs) ---------- */
   const side = document.getElementById("side");
   if (side) {
-    side.innerHTML = `
-      <div class="top">
-        <div class="office mono">Office of</div>
-        <h1>${S.name}</h1>
-        <p class="role">${S.role}. Interfaces for government, education and SaaS.</p>
-        <div class="loc mono">◉ ${S.location}</div>
-      </div>
-      <div class="worked mono">Worked with
-        <ul><li>Delta State Gov.</li><li>Schoolville</li><li>Delta Tech Week</li><li>DESSAA</li></ul>
-      </div>
-      <nav aria-label="Main">
-        <a href="${base}#work"><span class="mono">01</span><span class="mono" style="opacity:1">/ Work</span></a>
-        <a href="${base}#earlier"><span class="mono">02</span><span class="mono" style="opacity:1">/ Earlier</span></a>
-        <a href="${base}#about"><span class="mono">03</span><span class="mono" style="opacity:1">/ About</span></a>
-        <a href="${base}#contact"><span class="mono">04</span><span class="mono" style="opacity:1">/ Contact</span></a>
-      </nav>
-      <div class="foot">
-        <a class="btn" style="flex:1;justify-content:center" href="mailto:${S.email}">Get in touch</a>
-        <button class="tog" id="tog" type="button"></button>
-      </div>`;
-    document.getElementById("tog").addEventListener("click", () => { setTheme(isDark() ? "light" : "dark"); });
+    const tg = document.getElementById("tog");
+    if (tg) tg.addEventListener("click", () => { setTheme(isDark() ? "light" : "dark"); });
     setTheme(pref);
     const mb = document.getElementById("menu");
     if (mb) {
-      mb.addEventListener("click", () => side.classList.toggle("open"));
-      side.addEventListener("click", e => { if (e.target.closest("a")) side.classList.remove("open"); });
+      const setOpen = on => { side.classList.toggle("open", on); mb.setAttribute("aria-expanded", on ? "true" : "false"); mb.setAttribute("aria-label", on ? "Close menu" : "Open menu"); };
+      mb.addEventListener("click", () => { const on = !side.classList.contains("open"); setOpen(on); if (on) { const f = side.querySelector("a,button"); if (f) f.focus(); } });
+      side.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
+      addEventListener("keydown", e => { if (e.key === "Escape" && side.classList.contains("open")) { setOpen(false); mb.focus(); } });
     }
   }
+
+  /* ---------- screenshot viewer (case studies): click, Enter or Space opens; Escape, click or × closes ---------- */
+  const lb = document.getElementById("lb");
+  if (lb) {
+    const lbi = lb.querySelector("img"), lbx = lb.querySelector(".lbx");
+    let opener = null;
+    const behind = [document.querySelector("main"), side, document.getElementById("menu")].filter(Boolean);
+    const openLb = im => { opener = im; lbi.src = im.dataset.full || im.currentSrc || im.src; lbi.alt = im.alt; lb.classList.add("open"); lb.setAttribute("aria-hidden", "false"); behind.forEach(el => el.inert = true); if (lbx) lbx.focus(); };
+    const closeLb = () => { if (!lb.classList.contains("open")) return; lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); behind.forEach(el => el.inert = false); if (opener) opener.focus(); };
+    document.addEventListener("click", e => { const im = e.target.closest("[data-zoom]"); if (im) openLb(im); });
+    document.addEventListener("keydown", e => {
+      const im = e.target.closest && e.target.closest("[data-zoom]");
+      if (im && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openLb(im); }
+      if (e.key === "Escape") closeLb();
+      if (e.key === "Tab" && lb.classList.contains("open")) { e.preventDefault(); lbx.focus(); } /* the close button is the only control in the viewer */
+    });
+    lb.addEventListener("click", closeLb);
+  }
+
+  /* ---------- footer year stays current without a rebuild ---------- */
+  const cp = document.getElementById("copy");
+  if (cp) cp.textContent = cp.textContent.replace(/\b(19|20)\d\d\b/, String(new Date().getFullYear()));
 
   /* ---------- scroll reveal ---------- */
   const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 }) : null;
@@ -54,8 +57,10 @@
   window.observeReveal();
 
   /* ---------- liquid hero (WebGL; falls back to plain background) ---------- */
+  /* It starts after the page has loaded and the browser is idle (compiling the shader blocks a phone
+     for about a second), then fades in. Until then the plain background, the same colour, shows. */
   const cv = document.getElementById("liquid");
-  if (cv) {
+  const initLiquid = () => {
     const gl = cv.getContext("webgl", { antialias: false, alpha: false });
     if (gl) {
       const vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
@@ -131,8 +136,13 @@ void main(){
           requestAnimationFrame(frame);
         };
         frame();
+        requestAnimationFrame(() => cv.classList.add("on")); /* fade in once the first frame is drawn */
       }
     }
+  };
+  if (cv) {
+    const later = () => (window.requestIdleCallback || (f => setTimeout(f, 300)))(initLiquid, { timeout: 800 });
+    if (document.readyState === "complete") later(); else addEventListener("load", later, { once: true });
   }
 
   /* ---------- talk to my clone (v1: scripted answers, pop-up cards, browser voice in and out; no keys) ---------- */
@@ -205,10 +215,10 @@ void main(){
     function cardHTML(c) {
       if (c.type === "project") {
         const p = P.find(x => x.slug === c.slug);
-        return `<img src="${p.cover}" alt=""><div class="cb"><div class="mono k">${esc(p.sector)} · ${p.year}</div><h4>${esc(p.name)}</h4><p>${esc(p.headline)}</p><a class="btn" href="case.html?p=${p.slug}">Read case study →</a></div>`;
+        return `<img src="${p.cover.replace(/\.(png|jpe?g)$/i, "-cover.webp")}" alt=""><div class="cb"><div class="mono k">${esc(p.sector)} · ${p.year}</div><h4>${esc(p.name)}</h4><p>${esc(p.headline)}</p><a class="btn" href="work/${p.slug}/">Read case study →</a></div>`;
       }
       if (c.type === "projects") {
-        return `<div class="cb"><div class="mono k">Selected work</div><h4>Six case studies</h4><div class="plist">${P.map(p => `<a href="case.html?p=${p.slug}"><b>${esc(p.name)}</b><span>${esc(p.sector)}</span></a>`).join("")}</div></div>`;
+        return `<div class="cb"><div class="mono k">Selected work</div><h4>${(["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"][P.length] || P.length)} case studies</h4><div class="plist">${P.map(p => `<a href="work/${p.slug}/"><b>${esc(p.name)}</b><span>${esc(p.sector)}</span></a>`).join("")}</div></div>`;
       }
       return `<div class="cb"><div class="mono k">${esc(c.kicker || "")}</div><h4>${esc(c.title)}</h4>${c.body ? `<p>${esc(c.body)}</p>` : ""}${(c.buttons || []).map(b => `<a class="btn${b.ghost ? " ghost" : ""}" href="${esc(b.href)}">${esc(b.label)}</a>`).join(" ")}</div>`;
     }
@@ -336,13 +346,13 @@ void main(){
       cards.innerHTML = ""; showCard(q, "you");
       if (t.theme) setTheme(/light|bright/.test(s) ? "light" : /dark/.test(s) ? "dark" : (isDark() ? "light" : "dark"));
       if (t.go) { const el = document.querySelector(t.go); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
-      if (t.hl) { const c = document.querySelector('.card[href$="p=' + t.hl + '"]'); if (c) { c.classList.add("hl"); setTimeout(() => c.classList.remove("hl"), 4500); } }
+      if (t.hl) { const c = document.querySelector('.card[href="work/' + t.hl + '/"]'); if (c) { c.classList.add("hl"); setTimeout(() => c.classList.remove("hl"), 4500); } }
       setTimeout(() => play(t.steps), 350);
     }
 
     /* open / close */
-    function openDock() { dock.classList.add("open"); if (!cards.children.length) play(C.intro); inp.focus({ preventScroll: true }); }
-    function closeDock() { dock.classList.remove("open"); run++; stopAudio(); if (synth) synth.cancel(); setState("talk", false); setState("listen", false); if (rec && listening) rec.stop(); }
+    function openDock() { dock.classList.add("open"); face.setAttribute("aria-expanded", "true"); if (!cards.children.length) play(C.intro); inp.focus({ preventScroll: true }); }
+    function closeDock() { if (!dock.classList.contains("open")) return; dock.classList.remove("open"); face.setAttribute("aria-expanded", "false"); if (dock.contains(document.activeElement)) face.focus(); run++; stopAudio(); if (synth) synth.cancel(); setState("talk", false); setState("listen", false); if (rec && listening) rec.stop(); }
     face.addEventListener("click", () => dock.classList.contains("open") ? closeDock() : openDock());
     document.getElementById("dockX").addEventListener("click", closeDock);
     vt.addEventListener("change", () => { voiceOn = vt.checked; if (!voiceOn) { stopAudio(); if (synth) synth.cancel(); setState("talk", false); } });
@@ -378,7 +388,7 @@ void main(){
     }
 
     addEventListener("keydown", e => {
-      if (e.code === "Space" && !/INPUT|TEXTAREA|BUTTON|A/.test(document.activeElement.tagName) && scrollY < innerHeight * .8) { e.preventDefault(); face.click(); }
+      if (e.code === "Space" && !/^(INPUT|TEXTAREA|BUTTON|A|SELECT)$/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable && !e.target.closest("[data-zoom]") && scrollY < innerHeight * .8) { e.preventDefault(); face.click(); }
       if (e.key === "Escape") closeDock();
     });
   }
